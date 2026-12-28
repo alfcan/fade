@@ -1,15 +1,12 @@
 import pandas as pd
 import os
-from datetime import datetime
 
 
-def export_streamlined_results(results, file_path):
+def export_streamlined_results(results, file_path, results_dir):
     """Export results using the new streamlined symptom-based CSV format."""
     if not results:
         print("No results to export.")
         return
-    
-    timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
     
     # Transform results to new streamlined format
     streamlined_results = []
@@ -41,7 +38,7 @@ def export_streamlined_results(results, file_path):
                     'post_symptom_value': post_value,
                     'symptom_difference': post_value - pre_value,
                     'symptom_abs_difference': abs(post_value - pre_value),
-                    'symptom_percent_change': ((post_value - pre_value) / pre_value * 100) if pre_value != 0 else 0
+                    'symptom_percent_change': ((post_value - pre_value) / pre_value * 100) if pre_value != 0 else None
                 }
                 
                 streamlined_results.append(streamlined_entry)
@@ -50,11 +47,7 @@ def export_streamlined_results(results, file_path):
     if streamlined_results:
         streamlined_df = pd.DataFrame(streamlined_results)
         
-        # Determine results directory relative to this file
-        current_dir = os.path.dirname(os.path.abspath(__file__))
-        results_dir = os.path.join(current_dir, '..', '..', 'results')
-        
-        results_filename = os.path.join(results_dir, f'results_{file_path.replace(".csv", "")}_{timestamp}.csv')
+        results_filename = os.path.join(results_dir, f'results_{file_path}')
         streamlined_df.to_csv(results_filename, index=False)
         print(f"\n✓ Streamlined results exported: {results_filename}")
         return results_filename

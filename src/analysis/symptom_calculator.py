@@ -73,7 +73,7 @@ class SymptomCalculator:
     A class to calculate strict Bias Symptoms for the separate FADE framework module.
     """
 
-    def __init__(self, df: pd.DataFrame, target_attribute: str, positive_label: int = 1):
+    def __init__(self, df: pd.DataFrame, target_attribute: str, positive_label: int = 1, mi_random_state: int = 0):
         if not isinstance(df, pd.DataFrame):
             raise TypeError("Input must be a pandas DataFrame")
         
@@ -83,6 +83,8 @@ class SymptomCalculator:
         self.df = df.copy()
         self.target_attribute = target_attribute
         self.positive_label = positive_label
+        # Fixed, so that Mutual Information does not change when the data do not change
+        self.mi_random_state = mi_random_state
 
     def infer_group_conditions(self, feature_name: str) -> tuple[str, str]:
         """
@@ -215,7 +217,7 @@ class SymptomCalculator:
                      X_encoded = feature_series.astype('category').cat.codes.values.reshape(-1, 1)
                      mi = mutual_info_classif(X_encoded, y, discrete_features=True)
                  else:
-                     mi = mutual_info_classif(X, y)
+                     mi = mutual_info_classif(X, y, random_state=self.mi_random_state)
                      
             symptoms['Mutual Information'] = mi[0]
         except Exception:

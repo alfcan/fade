@@ -5,7 +5,7 @@ import nltk
 from nltk.corpus import wordnet
 import string
 import logging
-import torch
+import zlib
 
 # Configure logging for better error tracking
 logging.basicConfig(level=logging.INFO)
@@ -15,14 +15,27 @@ nltk.download('wordnet', quiet=True)
 
 class MutationOperator:
     
-    def __init__(self, dataframe):
+    def __init__(self, dataframe, verbose=True):
         """
         Initialize the MutationOperator.
         
         Args:
             dataframe (pd.DataFrame): The input dataframe to operate on
+            verbose (bool): Print every modified row
         """
         self.dataframe = dataframe
+        self.verbose = verbose
+
+    def set_seed(self, seed, configuration):
+        """
+        Fix every random choice of the next mutation.
+
+        Each configuration (dataset, feature, operator) gets its own random sequence, so its
+        result does not depend on which other mutations were run before it.
+        """
+        key = f"{seed}|{configuration}"
+        random.seed(key)
+        np.random.seed(zlib.crc32(key.encode()))
 
     def _show_comparison(self, original_df, modified_df, modified_indices, feature_name, operation_name):
         """
@@ -35,6 +48,9 @@ class MutationOperator:
         - feature_name (str): The name of the feature that was modified
         - operation_name (str): The name of the operation performed
         """
+        if not self.verbose:
+            return
+
         print(f"\n{'='*60}")
         print(f"COMPARISON: {operation_name} on feature '{feature_name}'")
         print(f"{'='*60}")
