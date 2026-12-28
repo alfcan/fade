@@ -130,6 +130,9 @@ class MutationOperator:
             variation = np.random.uniform(-max_variation, max_variation)
             modified_df.loc[idx, feature_name] += variation
 
+        # Stay in the valid domain: never below the original minimum (e.g. no negative counts)
+        modified_df[feature_name] = modified_df[feature_name].clip(lower=feature_min)
+
         # Convert the column back to its original dtype
         modified_df[feature_name] = modified_df[feature_name].astype(original_dtype)
         
