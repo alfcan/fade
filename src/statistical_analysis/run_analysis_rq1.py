@@ -10,7 +10,8 @@ from statsmodels.stats.multitest import multipletests
 SCRIPT_DIR = Path(__file__).resolve().parent
 BASE_DIR = SCRIPT_DIR.parent.parent
 RESULTS_DIR = BASE_DIR / "results" / "revision"
-# Ranking of the first version of the paper, only for comparison
+# Results and ranking of the first version of the paper, only for comparison
+ORIGINAL_RESULTS = BASE_DIR / "results" / "results.csv"
 ORIGINAL_ANALYSIS = BASE_DIR / "results" / "fade_analysis.csv"
 
 MAIN_SEED = 42
@@ -122,6 +123,14 @@ def main():
         for base in ['Baseline_IR', 'Baseline_DSP']:
             r = spearmanr(ranking[score], ranking[base])
             print(f"  {score} ~ {base}: rho={r.statistic:.2f}, p={r.pvalue:.3g}")
+    if ORIGINAL_RESULTS.exists():
+        first = pd.read_csv(ORIGINAL_RESULTS)
+        first_cfs = first['symptom_percent_change'].abs().groupby([first[c] for c in CONFIG]).mean()
+        own = first[first['column'] == first['sensitive_attr_analyzed']]
+        for symptom in ['Imbalance Ratio', 'Data Statistical Parity']:
+            base = own[own['symptom_name'] == symptom].set_index(CONFIG)['pre_symptom_value']
+            r = spearmanr(first_cfs, base.reindex(first_cfs.index))
+            print(f"  first version of the paper, CFS ~ {symptom}: rho={r.statistic:.2f}, p={r.pvalue:.3g}")
 
     analysis_output = RESULTS_DIR / 'fade_analysis.csv'
     ranking.reset_index().to_csv(analysis_output, index=False)
