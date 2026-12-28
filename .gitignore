@@ -79,3 +79,6 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Mutated datasets of the current RQ1 code: large (about 370 MB) and identical when rerun with the same seed
+results/revision/seed_*/*/
