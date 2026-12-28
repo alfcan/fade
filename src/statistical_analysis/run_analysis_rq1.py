@@ -102,6 +102,10 @@ def main():
     print(f"\n[Stability] fragile configurations by number of check runs (out of {n_checks}) that confirm them:")
     print("  ", fragile['Check_Runs_In_Top_20'].value_counts().sort_index(ascending=False).to_dict())
 
+    by_seed = scores.pivot_table(index=CONFIG, columns='seed', values='CFS_Score')
+    rho = by_seed.corr(method='spearman')[MAIN_SEED].drop(MAIN_SEED)
+    print(f"  Spearman correlation of the CFS with the main run: mean {rho.mean():.2f}, by seed {rho.round(2).to_dict()}")
+
     print("\n[New vs first CFS]")
     same_run = features(ranking['Top_20_Original_CFS'])
     print(f"  first CFS on these runs: {len(same_run & features(ranking['Top_20']))} "
