@@ -87,8 +87,10 @@ def run_fade(file_path_input, target_attribute, positive_label, seed, export_dat
         
         # Baseline symptoms, with the mutated feature as the temporary sensitive attribute
         is_numeric = pd.api.types.is_numeric_dtype(df_raw_cleaned[feature_to_mutate])
+        # Numeric features with more than 20 values are split at the median, before and after the mutation
+        split_at_median = is_numeric and df_raw_cleaned[feature_to_mutate].nunique() > 20
         baseline_symptoms = SymptomCalculator(
-            df_raw_cleaned, target_attribute, positive_label
+            df_raw_cleaned, target_attribute, positive_label, split_at_median=split_at_median
         ).calculate_symptoms_for_feature(feature_to_mutate)
 
         column_type = 'numeric' if is_numeric else 'categorical'
@@ -134,7 +136,7 @@ def run_fade(file_path_input, target_attribute, positive_label, seed, export_dat
                 # Calculate the symptoms of the mutated feature again, on the mutated data.
                 # The other features have not changed, so neither have their symptoms.
                 post_symptoms = SymptomCalculator(
-                    df_mutated, target_attribute, positive_label
+                    df_mutated, target_attribute, positive_label, split_at_median=split_at_median
                 ).calculate_symptoms_for_feature(feature_to_mutate)
 
                 results.append({

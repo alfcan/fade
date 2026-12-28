@@ -73,7 +73,8 @@ class SymptomCalculator:
     A class to calculate strict Bias Symptoms for the separate FADE framework module.
     """
 
-    def __init__(self, df: pd.DataFrame, target_attribute: str, positive_label: int = 1, mi_random_state: int = 0):
+    def __init__(self, df: pd.DataFrame, target_attribute: str, positive_label: int = 1, mi_random_state: int = 0,
+                 min_group_size: int = 30, split_at_median: bool = None):
         if not isinstance(df, pd.DataFrame):
             raise TypeError("Input must be a pandas DataFrame")
         
@@ -85,6 +86,11 @@ class SymptomCalculator:
         self.positive_label = positive_label
         # Fixed, so that Mutual Information does not change when the data do not change
         self.mi_random_state = mi_random_state
+        # Categories with fewer rows cannot be the privileged or unprivileged group
+        self.min_group_size = min_group_size
+        # Pass the choice made on the original data, so that a mutation cannot change
+        # whether a numeric feature is split at the median or by value (None = decide here)
+        self.split_at_median = split_at_median
 
     def infer_group_conditions(self, feature_name: str) -> tuple[str, str]:
         """
@@ -102,7 +108,11 @@ class SymptomCalculator:
         unique_count = feature_series.nunique()
         
         # Logic 1: Numerical Features (Continuous)
-        if is_numeric and unique_count > 20: 
+        split = self.split_at_median
+        if split is None:
+            split = is_numeric and unique_count > 20
+
+        if split:
             # Split at Median
             median_val = feature_series.median()
             
@@ -110,7 +120,7 @@ class SymptomCalculator:
             mask_low = feature_series <= median_val
             mask_high = feature_series > median_val
             
-            if mask_low.sum() == 0 or mask_high.sum() == 0:
+            if min(mask_low.sum(), mask_high.sum()) < self.min_group_size:
                  return None, None # Cannot split
 
             rate_low = y_series[mask_low].mean() if mask_low.sum() > 0 else 0
@@ -126,7 +136,8 @@ class SymptomCalculator:
         else:
             # Calculate positive rate for every category
             # Ensure we handle all valid categories present in data
-            means = self.df.groupby(feature_name)[y_series.name].mean()
+            stats = self.df.groupby(feature_name)[y_series.name].agg(['mean', 'size'])
+            means = stats.loc[stats['size'] >= self.min_group_size, 'mean']
             
             if means.empty:
                 return None, None
@@ -141,7 +152,7 @@ class SymptomCalculator:
                 
             # Quote strings if needed
             def format_val(val):
-                return f"'{val}'" if isinstance(val, str) else val
+                return repr(val) if isinstance(val, str) else val
                 
             return f"`{feature_name}` == {format_val(unprivileged_cat)}", f"`{feature_name}` == {format_val(privileged_cat)}"
 
