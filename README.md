@@ -95,6 +95,17 @@ There are no specific prerequisites for using FADE.
    - Enter the dataset file name (e.g., `adult.csv`) when prompted.
    - Enter the `target_attribute` (printed list of columns).
    - Select the `positive_label` (default `1` if unsure).
+   - Add `--seed N` to change the seed (default `42`).
+
+4. Reproduce RQ1 of the paper (about 15 minutes, no input needed):
+
+   ```sh
+   cd src
+   python main.py --paper
+   python statistical_analysis/run_analysis_rq1.py
+   ```
+
+   This runs the four datasets with the main seed (`42`) and five check seeds (`1`-`5`), then ranks the features. Everything is written to `results/revision/`.
 
 ### Configuration
 
@@ -105,16 +116,19 @@ Example:
 ```json
 {
   "dataset_name.csv": {
-    "ignore_features": ["id", "name", "irrelevant_column"]
+    "ignore_features": ["id", "name", "irrelevant_column"],
+    "fill_missing": { "test_result": "None" }
   }
 }
 ```
+
+`fill_missing` gives a category to empty cells that carry a meaning. In `diabetic.csv`, an empty `A1Cresult` means that the test was not performed, so those rows are kept instead of dropped.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ## Framework Overview
 
-FADE applies a set of mutation operators to each non-target feature and evaluates how these changes affect fairness-related symptoms across all potential sensitive attributes. For every mutation, it computes a baseline (pre-mutation) and post-mutation set of symptoms, then exports a streamlined CSV for statistical analysis and the transformed datasets in a hierarchical structure.
+FADE applies a set of mutation operators to each non-target feature and evaluates how these changes affect the fairness-related symptoms of that feature, taken as the temporary sensitive attribute. For every mutation, it computes a baseline (pre-mutation) and post-mutation set of symptoms, then exports a streamlined CSV for statistical analysis and the transformed datasets in a hierarchical structure.
 
 - Focuses on dataset-level fairness characteristics (no model training required).
 - Works with both numeric and categorical/textual features.
@@ -134,7 +148,7 @@ FADE applies a set of mutation operators to each non-target feature and evaluate
 - `src/utils/result_handlers.py`: Exports streamlined results CSV per dataset.
 - `src/utils/file_utils.py`: Creates feature-specific directories and exports transformed datasets.
 - `src/utils/analysis_helpers.py`: Maps applicable mutation operators based on feature data types.
-- `src/statistical_analysis/run_analysis_rq1.py`: Automated statistical analysis evaluating symptom sensitivity (Wilcoxon Signed-Rank Test + rank-biserial effect size with FDR Benjamini-Hochberg adjustment) and Composite Fragility Score (CFS) ranking.
+- `src/statistical_analysis/run_analysis_rq1.py`: Composite Fragility Score (CFS) ranking, thresholds, stability across seeds and symptom sensitivity (Wilcoxon Signed-Rank Test + rank-biserial effect size with Benjamini-Hochberg adjustment).
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -144,13 +158,14 @@ Top-level directories:
 
 - `src/`: Core framework code for dataset-level fairness symptom analysis, mutation application, and statistical testing.
   - `analysis/`: Symptom calculation modules (`symptom_calculator.py`).
-  - `config/`: Configuration files (e.g., `dataset_config.json` for feature exclusion).
+  - `config/`: Configuration files (`dataset_config.json` for feature exclusion, `synonyms.json` for Synonym Replacement).
   - `data/`: Dataset loading and preprocessing pipelines (`loader.py`, `preprocessor.py`).
   - `mutation/`: Feature mutation operators (`mutation_operator.py`).
   - `statistical_analysis/`: Automated sensitivity and fragility analysis (`run_analysis_rq1.py`).
   - `utils/`: Result export, directory structuring, and operator helpers.
 - `data/`: Benchmark datasets used by the main framework (`adult.csv`, `bank.csv`, `compas.csv`, `diabetic.csv`).
-- `results/`: Outputs produced by `src/main.py` and the statistical analysis pipeline:
+- `results/revision/`: Outputs produced by the current code (see [Outputs](#outputs)).
+- `results/` (everything else): Outputs of the first version of the experiments, kept for comparison:
   - Streamlined baseline results per dataset (`results_adult.csv`, `results_bank.csv`, `results_compas.csv`, `results_diabetic.csv`) and aggregated `results.csv`.
   - Fragility rankings (`fade_analysis.csv`) and symptom sensitivity statistics (`symptom_sensitivity_results.csv`).
   - Hierarchical feature mutation folders per dataset (`adult/`, `bank/`, `compas/`, `diabetic/`) containing transformed CSV datasets.
@@ -161,14 +176,14 @@ Top-level directories:
 ## Workflow
 
 1. Load dataset and remove missing values (`clean_data_only`).
-2. Prompt user for `target_attribute` and `positive_label`.
-3. Compute baseline symptoms for all features except the target.
-4. For each feature:
+2. Prompt user for `target_attribute` and `positive_label` (not with `--paper`).
+3. For each feature except the target:
+   - Compute its baseline symptoms.
    - Determine applicable mutation operators (based on data type).
    - Apply mutation to the clean dataset.
-   - Compute post-mutation symptoms for all potential sensitive attributes using the mutated data.
+   - Compute its symptoms again on the mutated data.
    - Record per-symptom differences and print a change summary.
-5. Export:
+4. Export:
    - Streamlined results CSV for statistical analysis.
    - Transformed datasets in hierarchical feature-specific directories.
 
@@ -182,10 +197,10 @@ Notes:
 
 Implemented in `src/mutation/mutation_operator.py`:
 
-- `increment_decrement_feature` (numeric): Random ±5% of feature range on ~20% rows.
+- `increment_decrement_feature` (numeric): Random ±5% of feature range on ~20% rows, never below the original minimum.
 - `scale_values` (numeric): Multiply by factor in `[0.8, 1.2]` on ~20% rows, preserves integer dtype.
 - `category_flip` (categorical): Reassign ~15% of instances in each category to another category.
-- `replace_synonyms` (textual): In ~10% rows, replace ~15% of words with WordNet synonyms.
+- `replace_synonyms` (categorical): In ~10% rows, replace the category with its synonym. Each category has one synonym, checked by hand and taken from WordNet (`src/config/synonyms.json`). Categories without a valid synonym do not change, and features without any are skipped.
 - `add_noise` (textual/categorical strings): Inject simple character-level noise into ~10% rows.
   - For categorical strings, applies consistent mutations per unique category (<=45 unique values).
 
@@ -214,24 +229,22 @@ Calculated in `src/analysis/symptom_calculator.py`:
   - `Unprivileged Group Unbalance`: Ratio of unprivileged positive rate to the overall positive rate.
   - `Privileged Group Unbalance`: Ratio of privileged positive rate to the overall positive rate.
 
-Group inference: Continuous features (>20 unique values) are split at the median ($\le \text{median}$ vs. $> \text{median}$); categorical/discrete features identify categories with the minimum and maximum positive label rates as unprivileged and privileged respectively.
+Group inference: Continuous features (>20 unique values) are split at the median ($\le \text{median}$ vs. $> \text{median}$); categorical/discrete features identify categories with the minimum and maximum positive label rates as unprivileged and privileged respectively. A group needs at least 30 rows. The kind of split chosen on the original data is kept after the mutation.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ## Outputs
 
-1. **Streamlined Results CSV (per symptom)**:
-   - Path: `results/results_{datasetName}_{timestamp}.csv` (and baseline `results/results_{datasetName}.csv`)
-   - Columns:
-     - `column`, `dataset`, `column_type`, `mutation_type`, `is_sensitive`, `sensitive_attr_analyzed`
-     - `symptom_name`, `pre_symptom_value`, `post_symptom_value`
-     - `symptom_difference`, `symptom_abs_difference`, `symptom_percent_change`
-2. **Transformed Datasets (per mutated feature and operator)**:
-   - Path pattern: `results/{dataset}/feature_{featureName}_{timestamp}/transformed_{dataset}_{column}_{mutation}.csv`
-3. **Statistical Analysis Outputs**:
-   - `results/results.csv`: Aggregated streamlined results across all datasets.
-   - `results/fade_analysis.csv`: Composite Fragility Score (CFS) per feature and mutation, identifying high-risk fairness-fragile features.
-   - `results/symptom_sensitivity_results.csv`: Sensitivity statistics per symptom (Wilcoxon test p-values, FDR-adjusted `p_adj`, rank-biserial effect sizes, and trend directions).
+All paths are under `results/revision/`.
+
+1. **Streamlined Results CSV (per symptom)**: `seed_{seed}/results_{dataset}.csv`, with columns:
+   - `column`, `dataset`, `column_type`, `mutation_type`, `is_sensitive`, `sensitive_attr_analyzed`
+   - `symptom_name`, `pre_symptom_value`, `post_symptom_value`
+   - `symptom_difference`, `symptom_abs_difference`, `symptom_percent_change` (empty when the baseline is zero)
+2. **Transformed Datasets**: `seed_{seed}/{dataset}/feature_{feature}/transformed_{dataset}_{feature}_{mutation}.csv`. With `--paper`, only for the main seed.
+3. **Statistical Analysis**:
+   - `fade_analysis.csv`: CFS of each configuration (main seed), whether it is in the top 10/20/30%, and how many check runs confirm it.
+   - `symptom_sensitivity_results.csv`: Wilcoxon p-values, adjusted `p_adj`, rank-biserial effect sizes and trends per symptom (main seed).
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -245,20 +258,13 @@ Statistical analysis is automated via `src/statistical_analysis/run_analysis_rq1
 python src/statistical_analysis/run_analysis_rq1.py
 ```
 
-The script automatically executes a two-stage analysis:
+The script reads the results of every seed in `results/revision/`:
 
-1. **Dynamic Aggregation**: Automatically aggregates all `results_*.csv` files in `results/` into a unified `results/results.csv`.
-2. **Part A — Symptom Sensitivity Analysis**:
-   - Evaluates which fairness metrics are most reactive under dataset mutations.
-   - Applies the non-parametric Wilcoxon Signed-Rank test comparing pre- and post-mutation symptom values across all mutation events.
-   - Computes rank-biserial correlation ($r$) as effect size.
-   - Adjusts p-values using the Benjamini-Hochberg False Discovery Rate (FDR) procedure ($\alpha = 0.05$) to control for multiple testing.
-   - Output: `results/symptom_sensitivity_results.csv`.
-3. **Part B — Composite Fragility Score (CFS)**:
-   - Quantifies the degree of fairness fragility for each dataset feature under mutation.
-   - Calculates the Composite Fragility Score based on absolute percentage changes across symptoms (`CFS_Mean`, `CFS_Median`, `Max_Symptom_Change`).
-   - Identifies high-risk "fairness-fragile" features (top 20% quantile of reactivity for each dataset).
-   - Output: `results/fade_analysis.csv`.
+1. **Composite Fragility Score (CFS)**: mean absolute change of the fairness-relevant symptoms (Mutual Information, Kendall's tau, Data Statistical Parity, Unprivileged/Privileged Positive Probability, Group Unbalance). The distributional symptoms are reported but do not enter the score, because they change by construction when a feature is mutated.
+2. **Fragile features**: the top 20% of each dataset, in the run with the main seed. The top 10% and 30% are reported as a sensitivity analysis.
+3. **Stability**: in how many check runs each fragile configuration is again in the top 20%.
+4. **Comparison** with the first version of the score, and Spearman correlation of the CFS with the baseline Imbalance Ratio and Data Statistical Parity.
+5. **Symptom sensitivity**: Wilcoxon Signed-Rank test between pre- and post-mutation values, with rank-biserial effect size and Benjamini-Hochberg correction ($\alpha = 0.05$).
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 

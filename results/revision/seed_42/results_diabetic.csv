@@ -1,0 +1,397 @@
+column,dataset,column_type,mutation_type,is_sensitive,sensitive_attr_analyzed,symptom_name,pre_symptom_value,post_symptom_value,symptom_difference,symptom_abs_difference,symptom_percent_change
+race,diabetic.csv,categorical,category_flip,False,race,Gini Index,0.6779170393897058,0.5573899671333662,-0.12052707225633963,0.12052707225633963,-17.779029771082904
+race,diabetic.csv,categorical,category_flip,False,race,Shannon Entropy,0.6981220850456649,1.0204926489405235,0.32237056389485863,0.32237056389485863,46.176817894791576
+race,diabetic.csv,categorical,category_flip,False,race,Simpson Diversity,0.6229921451005287,0.4861576771114356,-0.1368344679890931,0.1368344679890931,-21.964075962308144
+race,diabetic.csv,categorical,category_flip,False,race,Imbalance Ratio,0.00842323815030421,0.06173250257092735,0.05330926442062314,0.05330926442062314,632.8832625811233
+race,diabetic.csv,categorical,category_flip,False,race,Mutual Information,3.281560511871062e-05,7.257457705172471e-06,-2.555814741353815e-05,2.555814741353815e-05,-77.8841265339506
+race,diabetic.csv,categorical,category_flip,False,race,Data Statistical Parity,0.016624016730006783,0.004029999195904452,-0.01259401753410233,0.01259401753410233,-75.75796956080897
+race,diabetic.csv,categorical,category_flip,False,race,Unprivileged Positive Probability,0.09628154050464807,0.10901518863302302,0.01273364812837495,0.01273364812837495,13.225430400919086
+race,diabetic.csv,categorical,category_flip,False,race,Privileged Positive Probability,0.11290555723465485,0.11304518782892747,0.00013963059427261892,0.00013963059427261892,0.12367025830484205
+race,diabetic.csv,categorical,category_flip,False,race,Unprivileged Group Unbalance,0.8576720663827515,0.9711028885903268,0.11343082220757528,0.11343082220757528,13.225430400919077
+race,diabetic.csv,categorical,category_flip,False,race,Privileged Group Unbalance,1.0057581346537305,1.0070019583367786,0.0012438236830480953,0.0012438236830480953,0.12367025830482868
+race,diabetic.csv,categorical,replace_synonyms,False,race,Gini Index,0.6779170393897058,0.7280449378348226,0.05012789844511678,0.05012789844511678,7.394400130470887
+race,diabetic.csv,categorical,replace_synonyms,False,race,Shannon Entropy,0.6981220850456649,1.0170364624243338,0.3189143773786689,0.3189143773786689,45.68174882446362
+race,diabetic.csv,categorical,replace_synonyms,False,race,Simpson Diversity,0.6229921451005287,0.510378762718912,-0.11261338238161667,0.11261338238161667,-18.07621223915189
+race,diabetic.csv,categorical,replace_synonyms,False,race,Imbalance Ratio,0.00842323815030421,0.002980495288187596,-0.005442742862116614,0.005442742862116614,-64.61580172608615
+race,diabetic.csv,categorical,replace_synonyms,False,race,Mutual Information,3.281560511871062e-05,4.22131304176265e-05,9.397525298915875e-06,9.397525298915875e-06,28.637367084715574
+race,diabetic.csv,categorical,replace_synonyms,False,race,Data Statistical Parity,0.016624016730006783,0.018600966022767076,0.001976949292760294,0.001976949292760294,11.892127666064296
+race,diabetic.csv,categorical,replace_synonyms,False,race,Unprivileged Positive Probability,0.09628154050464807,0.09628154050464807,0.0,0.0,0.0
+race,diabetic.csv,categorical,replace_synonyms,False,race,Privileged Positive Probability,0.11290555723465485,0.11488250652741515,0.001976949292760294,0.001976949292760294,1.7509760734376816
+race,diabetic.csv,categorical,replace_synonyms,False,race,Unprivileged Group Unbalance,0.8576720663827515,0.8576720663827515,0.0,0.0,0.0
+race,diabetic.csv,categorical,replace_synonyms,False,race,Privileged Group Unbalance,1.0057581346537305,1.0233687189481704,0.017610584294439846,0.017610584294439846,1.75097607343767
+race,diabetic.csv,categorical,add_noise,False,race,Gini Index,0.6779170393897058,0.7812579779481972,0.10334093855849136,0.10334093855849136,15.243891590558622
+race,diabetic.csv,categorical,add_noise,False,race,Shannon Entropy,0.6981220850456649,1.0231703486693737,0.32504826362370887,0.32504826362370887,46.56037541090641
+race,diabetic.csv,categorical,add_noise,False,race,Simpson Diversity,0.6229921451005287,0.511675582133159,-0.11131656296736969,0.11131656296736969,-17.868052405284686
+race,diabetic.csv,categorical,add_noise,False,race,Imbalance Ratio,0.00842323815030421,0.0009770751910400746,-0.007446162959264135,0.007446162959264135,-88.40024259548227
+race,diabetic.csv,categorical,add_noise,False,race,Mutual Information,3.281560511871062e-05,4.193780378444745e-05,9.122198665736827e-06,9.122198665736827e-06,27.798355790597878
+race,diabetic.csv,categorical,add_noise,False,race,Data Statistical Parity,0.016624016730006783,0.03862635721816747,0.022002340488160688,0.022002340488160688,132.35273306989575
+race,diabetic.csv,categorical,add_noise,False,race,Unprivileged Positive Probability,0.09628154050464807,0.07462686567164178,-0.021654674833006288,0.021654674833006288,-22.490993309315495
+race,diabetic.csv,categorical,add_noise,False,race,Privileged Positive Probability,0.11290555723465485,0.11325322288980925,0.00034766565515439996,0.00034766565515439996,0.3079260788127873
+race,diabetic.csv,categorical,add_noise,False,race,Unprivileged Group Unbalance,0.8576720663827515,0.6647730993167389,-0.19289896706601262,0.19289896706601262,-22.4909933093155
+race,diabetic.csv,categorical,add_noise,False,race,Privileged Group Unbalance,1.0057581346537305,1.0088551262401104,0.0030969915863798825,0.0030969915863798825,0.307926078812789
+gender,diabetic.csv,categorical,category_flip,False,gender,Gini Index,0.358980028745741,0.28986963907008545,-0.06911038967565553,0.06911038967565553,-19.251875909956308
+gender,diabetic.csv,categorical,category_flip,False,gender,Shannon Entropy,0.6903007589542576,0.8884565909960621,0.19815583204180454,0.19815583204180454,28.70572420375033
+gender,diabetic.csv,categorical,category_flip,False,gender,Simpson Diversity,0.5029521580476761,0.442702507098302,-0.06024965094937412,0.06024965094937412,-11.979201199423605
+gender,diabetic.csv,categorical,category_flip,False,gender,Imbalance Ratio,1.8665422305179655e-05,0.13212695100910804,0.13210828558680285,0.13210828558680285,707770.1400312963
+gender,diabetic.csv,categorical,category_flip,False,gender,Mutual Information,5.637921110579074e-06,6.10948481531634e-05,5.545692704258433e-05,5.545692704258433e-05,983.6414159560371
+gender,diabetic.csv,categorical,category_flip,False,gender,Data Statistical Parity,0.0018869230976938378,0.013976390739292383,0.012089467641598545,0.012089467641598545,640.6974219762355
+gender,diabetic.csv,categorical,category_flip,False,gender,Unprivileged Positive Probability,0.11124420149400005,0.10051624658366232,-0.010727954910337734,0.010727954910337734,-9.643608175763072
+gender,diabetic.csv,categorical,category_flip,False,gender,Privileged Positive Probability,0.11313112459169389,0.1144926373229547,0.001361512731260811,0.001361512731260811,1.2034820091948184
+gender,diabetic.csv,categorical,category_flip,False,gender,Unprivileged Group Unbalance,0.9909588449496417,0.8953946567596307,-0.095564188190011,0.095564188190011,-9.643608175763077
+gender,diabetic.csv,categorical,category_flip,False,gender,Privileged Group Unbalance,1.0077674795417138,1.0198957798525143,0.012128300310800588,0.012128300310800588,1.2034820091948175
+gender,diabetic.csv,categorical,replace_synonyms,False,gender,Gini Index,0.358980028745741,0.5353823887107636,0.17640235996502263,0.17640235996502263,49.139881285698266
+gender,diabetic.csv,categorical,replace_synonyms,False,gender,Shannon Entropy,0.6903007589542576,1.015372180201558,0.3250714212473005,0.3250714212473005,47.09127391656847
+gender,diabetic.csv,categorical,replace_synonyms,False,gender,Simpson Diversity,0.5029521580476761,0.41247431524556405,-0.09047784280211207,0.09047784280211207,-17.98935372965145
+gender,diabetic.csv,categorical,replace_synonyms,False,gender,Imbalance Ratio,1.8665422305179655e-05,2.072152344640378e-05,2.0561011412241244e-06,2.0561011412241244e-06,11.015561864108246
+gender,diabetic.csv,categorical,replace_synonyms,False,gender,Mutual Information,5.637921110579074e-06,1.178033992728326e-05,6.142418816704187e-06,6.142418816704187e-06,108.94829310716085
+gender,diabetic.csv,categorical,replace_synonyms,False,gender,Data Statistical Parity,0.0018869230976938378,0.005765472062267504,0.0038785489645736665,0.0038785489645736665,205.5488625537499
+gender,diabetic.csv,categorical,replace_synonyms,False,gender,Unprivileged Positive Probability,0.11124420149400005,0.10770559033023959,-0.0035386111637604606,0.0035386111637604606,-3.1809398748314224
+gender,diabetic.csv,categorical,replace_synonyms,False,gender,Privileged Positive Probability,0.11313112459169389,0.1134710623925071,0.0003399378008132059,0.0003399378008132059,0.3004812354160618
+gender,diabetic.csv,categorical,replace_synonyms,False,gender,Unprivileged Group Unbalance,0.9909588449496417,0.9594370399074696,-0.03152180504217206,0.03152180504217206,-3.180939874831424
+gender,diabetic.csv,categorical,replace_synonyms,False,gender,Privileged Group Unbalance,1.0077674795417138,1.010795631714362,0.0030281521726482907,0.0030281521726482907,0.3004812354160659
+gender,diabetic.csv,categorical,add_noise,False,gender,Gini Index,0.358980028745741,0.5353823887107636,0.17640235996502263,0.17640235996502263,49.139881285698266
+gender,diabetic.csv,categorical,add_noise,False,gender,Shannon Entropy,0.6903007589542576,1.0153747046852613,0.3250739457310037,0.3250739457310037,47.09163962436619
+gender,diabetic.csv,categorical,add_noise,False,gender,Simpson Diversity,0.5029521580476761,0.4124528206428087,-0.09049933740486743,0.09049933740486743,-17.993627417001512
+gender,diabetic.csv,categorical,add_noise,False,gender,Imbalance Ratio,1.8665422305179655e-05,2.07288255047469e-05,2.063403199567247e-06,2.063403199567247e-06,11.054682641681525
+gender,diabetic.csv,categorical,add_noise,False,gender,Mutual Information,5.637921110579074e-06,1.1435778169445753e-05,5.797857058866679e-06,5.797857058866679e-06,102.8367893972035
+gender,diabetic.csv,categorical,add_noise,False,gender,Data Statistical Parity,0.0018869230976938378,0.007046313444850266,0.005159390347156428,0.005159390347156428,273.428755706162
+gender,diabetic.csv,categorical,add_noise,False,gender,Unprivileged Positive Probability,0.11124420149400005,0.10658578856152513,-0.004658412932474917,0.004658412932474917,-4.187555728669748
+gender,diabetic.csv,categorical,add_noise,False,gender,Privileged Positive Probability,0.11313112459169389,0.1136321020063754,0.000500977414681511,0.000500977414681511,0.44282898847652125
+gender,diabetic.csv,categorical,add_noise,False,gender,Unprivileged Group Unbalance,0.9909588449496417,0.9494618910691933,-0.041496953880448384,0.041496953880448384,-4.187555728669758
+gender,diabetic.csv,categorical,add_noise,False,gender,Privileged Group Unbalance,1.0077674795417138,1.0122301660775637,0.0044626865358499135,0.0044626865358499135,0.44282898847652213
+age,diabetic.csv,categorical,category_flip,False,age,Gini Index,0.503891731076558,0.4174957032153015,-0.08639602786125655,0.08639602786125655,-17.145752258460874
+age,diabetic.csv,categorical,category_flip,False,age,Shannon Entropy,1.8398311385415633,2.0074779049394156,0.16764676639785225,0.16764676639785225,9.112073542289652
+age,diabetic.csv,categorical,category_flip,False,age,Simpson Diversity,0.18321288690427273,0.15712060425775323,-0.0260922826465195,0.0260922826465195,-14.241510565876576
+age,diabetic.csv,categorical,category_flip,False,age,Imbalance Ratio,0.0062821469237111785,0.07940892747522582,0.07312678055151464,0.07312678055151464,1164.041233666579
+age,diabetic.csv,categorical,category_flip,False,age,Mutual Information,0.0006174721450224099,0.00030401045368255025,-0.0003134616913398596,0.0003134616913398596,-50.765316924293515
+age,diabetic.csv,categorical,category_flip,False,age,Data Statistical Parity,0.12525993171942892,0.02636207071496542,-0.0988978610044635,0.0988978610044635,-78.95410738845514
+age,diabetic.csv,categorical,category_flip,False,age,Unprivileged Positive Probability,0.01875,0.0994077834179357,0.0806577834179357,0.0806577834179357,430.17484489565703
+age,diabetic.csv,categorical,category_flip,False,age,Privileged Positive Probability,0.1440099317194289,0.12576985413290112,-0.018240077586527792,0.018240077586527792,-12.665846979265636
+age,diabetic.csv,categorical,category_flip,False,age,Unprivileged Group Unbalance,0.16702424120333065,0.8855205117379065,0.7184962705345759,0.7184962705345759,430.17484489565715
+age,diabetic.csv,categorical,category_flip,False,age,Privileged Group Unbalance,1.2828346437963238,1.120352770816074,-0.16248187298024974,0.16248187298024974,-12.665846979265636
+age,diabetic.csv,categorical,add_noise,False,age,Gini Index,0.503891731076558,0.6701693374884348,0.16627760641187672,0.16627760641187672,32.998677326303174
+age,diabetic.csv,categorical,add_noise,False,age,Shannon Entropy,1.8398311385415633,2.109590796130529,0.2697596575889656,0.2697596575889656,14.662196542819927
+age,diabetic.csv,categorical,add_noise,False,age,Simpson Diversity,0.18321288690427273,0.15541090384322817,-0.02780198306104456,0.02780198306104456,-15.174687507419101
+age,diabetic.csv,categorical,add_noise,False,age,Imbalance Ratio,0.0062821469237111785,0.0006539937216602721,-0.005628153202050907,0.005628153202050907,-89.58964618939659
+age,diabetic.csv,categorical,add_noise,False,age,Mutual Information,0.0006174721450224099,0.0006299052857410387,1.2433140718628869e-05,1.2433140718628869e-05,2.013554913991729
+age,diabetic.csv,categorical,add_noise,False,age,Data Statistical Parity,0.12525993171942892,0.14116005581024516,0.01590012409081623,0.01590012409081623,12.693703303647883
+age,diabetic.csv,categorical,add_noise,False,age,Unprivileged Positive Probability,0.01875,0.020689655172413793,0.0019396551724137935,0.0019396551724137935,10.344827586206899
+age,diabetic.csv,categorical,add_noise,False,age,Privileged Positive Probability,0.1440099317194289,0.16184971098265896,0.01783977926323005,0.01783977926323005,12.38788120390673
+age,diabetic.csv,categorical,add_noise,False,age,Unprivileged Group Unbalance,0.16702424120333065,0.18430261098298556,0.017278369779654912,0.017278369779654912,10.344827586206907
+age,diabetic.csv,categorical,add_noise,False,age,Privileged Group Unbalance,1.2828346437963238,1.4417506755123726,0.15891603171604873,0.15891603171604873,12.387881203906737
+time_in_hospital,diabetic.csv,numeric,increment_decrement_feature,False,time_in_hospital,Gini Index,0.4530304357377619,0.4597918590108996,0.006761423273137668,0.006761423273137668,1.492487643159485
+time_in_hospital,diabetic.csv,numeric,increment_decrement_feature,False,time_in_hospital,Shannon Entropy,2.2970809362425153,2.285179967506897,-0.01190096873561819,0.01190096873561819,-0.5180909626582587
+time_in_hospital,diabetic.csv,numeric,increment_decrement_feature,False,time_in_hospital,Simpson Diversity,0.11965951151094353,0.1214805276051017,0.0018210160941581621,0.0018210160941581621,1.521831462592608
+time_in_hospital,diabetic.csv,numeric,increment_decrement_feature,False,time_in_hospital,Imbalance Ratio,0.058701418521508474,0.05533364661654135,-0.0033677719049671206,0.0033677719049671206,-5.737121844394873
+time_in_hospital,diabetic.csv,numeric,increment_decrement_feature,False,time_in_hospital,Kurtosis,3.8459644726554476,3.8710088315638953,0.025044358908447695,0.025044358908447695,0.6511853941062489
+time_in_hospital,diabetic.csv,numeric,increment_decrement_feature,False,time_in_hospital,Skewness,1.1332595648180928,1.1453387883682253,0.012079223550132578,0.012079223550132578,1.0658832208551885
+time_in_hospital,diabetic.csv,numeric,increment_decrement_feature,False,time_in_hospital,Mutual Information,0.0029540762767092943,0.003136942937748355,0.00018286666103906057,0.00018286666103906057,6.1903161567231315
+time_in_hospital,diabetic.csv,numeric,increment_decrement_feature,False,time_in_hospital,Kendall Tau,0.043956322243639795,0.043482839871341585,-0.0004734823722982104,0.0004734823722982104,-1.0771655773970497
+time_in_hospital,diabetic.csv,numeric,increment_decrement_feature,False,time_in_hospital,Data Statistical Parity,0.0630628607503097,0.062421325211285045,-0.0006415355390246569,0.0006415355390246569,-1.01729533261224
+time_in_hospital,diabetic.csv,numeric,increment_decrement_feature,False,time_in_hospital,Unprivileged Positive Probability,0.08228851419512898,0.08399612027158099,0.0017076060764520118,0.0017076060764520118,2.0751451076183027
+time_in_hospital,diabetic.csv,numeric,increment_decrement_feature,False,time_in_hospital,Privileged Positive Probability,0.14535137494543868,0.14641744548286603,0.001066070537427355,0.001066070537427355,0.7334437240979189
+time_in_hospital,diabetic.csv,numeric,increment_decrement_feature,False,time_in_hospital,Unprivileged Group Unbalance,0.7330227543035158,0.7482340401271741,0.015211285823658272,0.015211285823658272,2.0751451076182934
+time_in_hospital,diabetic.csv,numeric,increment_decrement_feature,False,time_in_hospital,Privileged Group Unbalance,1.2947841657665442,1.3042806789709724,0.009496513204428236,0.009496513204428236,0.7334437240979129
+time_in_hospital,diabetic.csv,numeric,scale_values,False,time_in_hospital,Gini Index,0.4530304357377619,0.5497507657943419,0.09672033005657998,0.09672033005657998,21.34963181868135
+time_in_hospital,diabetic.csv,numeric,scale_values,False,time_in_hospital,Shannon Entropy,2.2970809362425153,2.3014941792555166,0.004413243013001278,0.004413243013001278,0.1921239666992451
+time_in_hospital,diabetic.csv,numeric,scale_values,False,time_in_hospital,Simpson Diversity,0.11965951151094353,0.11979443718906865,0.00013492567812511957,0.00013492567812511957,0.11275800512755717
+time_in_hospital,diabetic.csv,numeric,scale_values,False,time_in_hospital,Imbalance Ratio,0.058701418521508474,0.0008663509298833314,-0.05783506759162514,0.05783506759162514,-98.52413970274688
+time_in_hospital,diabetic.csv,numeric,scale_values,False,time_in_hospital,Kurtosis,3.8459644726554476,3.9322235783697987,0.08625910571435114,0.08625910571435114,2.242847179885505
+time_in_hospital,diabetic.csv,numeric,scale_values,False,time_in_hospital,Skewness,1.1332595648180928,1.1520850655694868,0.018825500751393998,0.018825500751393998,1.6611817218075549
+time_in_hospital,diabetic.csv,numeric,scale_values,False,time_in_hospital,Mutual Information,0.0029540762767092943,0.0032931621884173534,0.00033908591170805913,0.00033908591170805913,11.478576717246627
+time_in_hospital,diabetic.csv,numeric,scale_values,False,time_in_hospital,Kendall Tau,0.043956322243639795,0.04394598542811585,-1.0336815523946663e-05,1.0336815523946663e-05,-0.0235161064355022
+time_in_hospital,diabetic.csv,numeric,scale_values,False,time_in_hospital,Data Statistical Parity,0.0630628607503097,0.11215593024931547,0.04909306949900577,0.04909306949900577,77.84783137793931
+time_in_hospital,diabetic.csv,numeric,scale_values,False,time_in_hospital,Unprivileged Positive Probability,0.08228851419512898,0.08228851419512898,0.0,0.0,0.0
+time_in_hospital,diabetic.csv,numeric,scale_values,False,time_in_hospital,Privileged Positive Probability,0.14535137494543868,0.19444444444444445,0.04909306949900577,0.04909306949900577,33.77544210877544
+time_in_hospital,diabetic.csv,numeric,scale_values,False,time_in_hospital,Unprivileged Group Unbalance,0.7330227543035158,0.7330227543035158,0.0,0.0,0.0
+time_in_hospital,diabetic.csv,numeric,scale_values,False,time_in_hospital,Privileged Group Unbalance,1.2947841657665442,1.7321032421086142,0.43731907634207,0.43731907634207,33.77544210877543
+num_procedures,diabetic.csv,numeric,increment_decrement_feature,False,num_procedures,Gini Index,0.4814925960333176,0.49385814651712767,0.01236555048381005,0.01236555048381005,2.5681704320442753
+num_procedures,diabetic.csv,numeric,increment_decrement_feature,False,num_procedures,Shannon Entropy,1.5472046859101243,1.5193294935524657,-0.027875192357658563,0.027875192357658563,-1.8016486513716394
+num_procedures,diabetic.csv,numeric,increment_decrement_feature,False,num_procedures,Simpson Diversity,0.28026736109703365,0.29365815069464596,0.013390789597612307,0.013390789597612307,4.777862661280838
+num_procedures,diabetic.csv,numeric,increment_decrement_feature,False,num_procedures,Imbalance Ratio,0.0656043956043956,0.06687455227339767,0.0012701566690020705,0.0012701566690020705,1.9360847048440273
+num_procedures,diabetic.csv,numeric,increment_decrement_feature,False,num_procedures,Kurtosis,3.8585481873896668,3.9784310499645263,0.11988286257485958,0.11988286257485958,3.1069422164184797
+num_procedures,diabetic.csv,numeric,increment_decrement_feature,False,num_procedures,Skewness,1.314928414430179,1.358156488804152,0.043228074373973024,0.043228074373973024,3.287484999151517
+num_procedures,diabetic.csv,numeric,increment_decrement_feature,False,num_procedures,Mutual Information,0.0008309514036841659,0.0010847177768202876,0.0002537663731361217,0.0002537663731361217,30.539255606405487
+num_procedures,diabetic.csv,numeric,increment_decrement_feature,False,num_procedures,Kendall Tau,-0.005249470704101374,-0.005980828030906189,-0.0007313573268048143,0.0007313573268048143,13.932020350802416
+num_procedures,diabetic.csv,numeric,increment_decrement_feature,False,num_procedures,Data Statistical Parity,0.027871203716338486,0.026398582716849972,-0.0014726209994885137,0.0014726209994885137,-5.2836648695773505
+num_procedures,diabetic.csv,numeric,increment_decrement_feature,False,num_procedures,Unprivileged Positive Probability,0.09447236180904522,0.09477800782148608,0.00030564601244086054,0.00030564601244086054,0.3235295557219747
+num_procedures,diabetic.csv,numeric,increment_decrement_feature,False,num_procedures,Privileged Positive Probability,0.12234356552538371,0.12117659053833606,-0.0011669749870476531,0.0011669749870476531,-0.9538507252394327
+num_procedures,diabetic.csv,numeric,increment_decrement_feature,False,num_procedures,Unprivileged Group Unbalance,0.8415559757782556,0.8442786580878427,0.0027226823095871655,0.0027226823095871655,0.3235295557219802
+num_procedures,diabetic.csv,numeric,increment_decrement_feature,False,num_procedures,Privileged Group Unbalance,1.0898315305593163,1.079436164601188,-0.010395365958128178,0.010395365958128178,-0.9538507252394446
+num_procedures,diabetic.csv,numeric,scale_values,False,num_procedures,Gini Index,0.4814925960333176,0.5442028584925573,0.06271026245923972,0.06271026245923972,13.02413847603596
+num_procedures,diabetic.csv,numeric,scale_values,False,num_procedures,Shannon Entropy,1.5472046859101243,1.5571854541668901,0.00998076825676586,0.00998076825676586,0.645083895340893
+num_procedures,diabetic.csv,numeric,scale_values,False,num_procedures,Simpson Diversity,0.28026736109703365,0.280101559733111,-0.00016580136392263523,0.00016580136392263523,-0.05915828488684838
+num_procedures,diabetic.csv,numeric,scale_values,False,num_procedures,Imbalance Ratio,0.0656043956043956,0.005604395604395605,-0.06,0.06,-91.45728643216081
+num_procedures,diabetic.csv,numeric,scale_values,False,num_procedures,Kurtosis,3.8585481873896668,3.949789976770513,0.09124178938084615,0.09124178938084615,2.36466631877343
+num_procedures,diabetic.csv,numeric,scale_values,False,num_procedures,Skewness,1.314928414430179,1.3339337125801622,0.019005298149983307,0.019005298149983307,1.4453485027334516
+num_procedures,diabetic.csv,numeric,scale_values,False,num_procedures,Mutual Information,0.0008309514036841659,0.0005660909627400734,-0.00026486044094409245,0.00026486044094409245,-31.874359892743204
+num_procedures,diabetic.csv,numeric,scale_values,False,num_procedures,Kendall Tau,-0.005249470704101374,-0.005203984526810407,4.548617729096746e-05,4.548617729096746e-05,-0.866490735064574
+num_procedures,diabetic.csv,numeric,scale_values,False,num_procedures,Data Statistical Parity,0.027871203716338486,0.027918815283682133,4.761156734364724e-05,4.761156734364724e-05,0.17082709390027775
+num_procedures,diabetic.csv,numeric,scale_values,False,num_procedures,Unprivileged Positive Probability,0.09447236180904522,0.09442475024170158,-4.761156734364724e-05,4.761156734364724e-05,-0.05039735053928618
+num_procedures,diabetic.csv,numeric,scale_values,False,num_procedures,Privileged Positive Probability,0.12234356552538371,0.12234356552538371,0.0,0.0,0.0
+num_procedures,diabetic.csv,numeric,scale_values,False,num_procedures,Unprivileged Group Unbalance,0.8415559757782556,0.8411318538631584,-0.00042412191509721975,0.00042412191509721975,-0.05039735053927928
+num_procedures,diabetic.csv,numeric,scale_values,False,num_procedures,Privileged Group Unbalance,1.0898315305593163,1.0898315305593163,0.0,0.0,0.0
+num_medications,diabetic.csv,numeric,increment_decrement_feature,False,num_medications,Gini Index,0.696543207394825,0.7007324538005089,0.004189246405683855,0.004189246405683855,0.6014338179180957
+num_medications,diabetic.csv,numeric,increment_decrement_feature,False,num_medications,Shannon Entropy,3.405100121972011,3.416950187315998,0.011850065343987026,0.011850065343987026,0.34800930720134726
+num_medications,diabetic.csv,numeric,increment_decrement_feature,False,num_medications,Simpson Diversity,0.04033657330573701,0.03980649372442515,-0.0005300795813118625,0.0005300795813118625,-1.3141413309803143
+num_medications,diabetic.csv,numeric,increment_decrement_feature,False,num_medications,Imbalance Ratio,0.00016866250632484398,0.0001722356183258698,3.5731120010258188e-06,3.5731120010258188e-06,2.118498105408208
+num_medications,diabetic.csv,numeric,increment_decrement_feature,False,num_medications,Kurtosis,6.459187185488924,6.363964737605323,-0.09522244788360101,0.09522244788360101,-1.4742171909420088
+num_medications,diabetic.csv,numeric,increment_decrement_feature,False,num_medications,Skewness,1.3229308542631073,1.2937280366527606,-0.02920281761034671,0.02920281761034671,-2.2074334056267153
+num_medications,diabetic.csv,numeric,increment_decrement_feature,False,num_medications,Mutual Information,0.0005107709001122007,0.0012773318722112403,0.0007665609720990396,0.0007665609720990396,150.0792178901832
+num_medications,diabetic.csv,numeric,increment_decrement_feature,False,num_medications,Kendall Tau,0.038472768647905956,0.03797402790426889,-0.0004987407436370661,0.0004987407436370661,-1.2963474196552585
+num_medications,diabetic.csv,numeric,increment_decrement_feature,False,num_medications,Data Statistical Parity,0.025015869575487987,0.024578054638456692,-0.0004378149370312945,0.0004378149370312945,-1.7501487833958458
+num_medications,diabetic.csv,numeric,increment_decrement_feature,False,num_medications,Unprivileged Positive Probability,0.10081339978877546,0.10109400324149109,0.00028060345271563314,0.00028060345271563314,0.2783394402961852
+num_medications,diabetic.csv,numeric,increment_decrement_feature,False,num_medications,Privileged Positive Probability,0.12582926936426345,0.12567205787994778,-0.00015721148431566134,0.00015721148431566134,-0.12494031405407707
+num_medications,diabetic.csv,numeric,increment_decrement_feature,False,num_medications,Unprivileged Group Unbalance,0.8980416854852392,0.9005412896862454,0.0024996042010061448,0.0024996042010061448,0.27833944029619656
+num_medications,diabetic.csv,numeric,increment_decrement_feature,False,num_medications,Privileged Group Unbalance,1.1208820392925656,1.1194816057524977,-0.0014004335400679135,0.0014004335400679135,-0.12494031405408051
+num_medications,diabetic.csv,numeric,scale_values,False,num_medications,Gini Index,0.696543207394825,0.6953579983851459,-0.0011852090096791112,0.0011852090096791112,-0.17015584921314053
+num_medications,diabetic.csv,numeric,scale_values,False,num_medications,Shannon Entropy,3.405100121972011,3.4092673184756297,0.00416719650361852,0.00416719650361852,0.12238102711661684
+num_medications,diabetic.csv,numeric,scale_values,False,num_medications,Simpson Diversity,0.04033657330573701,0.040183025881779265,-0.00015354742395774779,0.00015354742395774779,-0.3806655136367495
+num_medications,diabetic.csv,numeric,scale_values,False,num_medications,Imbalance Ratio,0.00016866250632484398,0.00016880486158001352,1.4235525516953333e-07,1.4235525516953333e-07,0.08440243079001632
+num_medications,diabetic.csv,numeric,scale_values,False,num_medications,Kurtosis,6.459187185488924,6.527218243122999,0.0680310576340748,0.0680310576340748,1.0532448693685788
+num_medications,diabetic.csv,numeric,scale_values,False,num_medications,Skewness,1.3229308542631073,1.3344208267154782,0.011489972452370933,0.011489972452370933,0.8685240362597049
+num_medications,diabetic.csv,numeric,scale_values,False,num_medications,Mutual Information,0.0005107709001122007,0.0009106654527648583,0.0003998945526526576,0.0003998945526526576,78.29235231780297
+num_medications,diabetic.csv,numeric,scale_values,False,num_medications,Kendall Tau,0.038472768647905956,0.038294605902279226,-0.00017816274562672957,0.00017816274562672957,-0.46308792397353715
+num_medications,diabetic.csv,numeric,scale_values,False,num_medications,Data Statistical Parity,0.025015869575487987,0.02453405341605909,-0.00048181615942889666,0.00048181615942889666,-1.926042018947078
+num_medications,diabetic.csv,numeric,scale_values,False,num_medications,Unprivileged Positive Probability,0.10081339978877546,0.10107503047766818,0.00026163068889271945,0.00026163068889271945,0.2595197557476376
+num_medications,diabetic.csv,numeric,scale_values,False,num_medications,Privileged Positive Probability,0.12582926936426345,0.12560908389372727,-0.0002201854705361772,0.0002201854705361772,-0.1749874823629165
+num_medications,diabetic.csv,numeric,scale_values,False,num_medications,Unprivileged Group Unbalance,0.8980416854852392,0.9003722810739225,0.002330595588683315,0.002330595588683315,0.25951975574764363
+num_medications,diabetic.csv,numeric,scale_values,False,num_medications,Privileged Group Unbalance,1.1208820392925656,1.1189206360317494,-0.0019614032608161747,0.0019614032608161747,-0.17498748236291628
+number_outpatient,diabetic.csv,numeric,increment_decrement_feature,False,number_outpatient,Gini Index,0.9552446287291956,0.9508815097952024,-0.004363118933993215,0.004363118933993215,-0.4567540923833999
+number_outpatient,diabetic.csv,numeric,increment_decrement_feature,False,number_outpatient,Shannon Entropy,0.6992942645843241,0.7729574030130826,0.07366313842875849,0.07366313842875849,10.533925724751294
+number_outpatient,diabetic.csv,numeric,increment_decrement_feature,False,number_outpatient,Simpson Diversity,0.704805968251133,0.6564202926494853,-0.04838567560164764,0.04838567560164764,-6.865105827879013
+number_outpatient,diabetic.csv,numeric,increment_decrement_feature,False,number_outpatient,Imbalance Ratio,1.2049208969431156e-05,1.255130345286358e-05,5.020944834324233e-07,5.020944834324233e-07,4.167032746350711
+number_outpatient,diabetic.csv,numeric,increment_decrement_feature,False,number_outpatient,Kurtosis,149.59301154368387,141.50698882505432,-8.08602271862955,8.08602271862955,-5.405347907090088
+number_outpatient,diabetic.csv,numeric,increment_decrement_feature,False,number_outpatient,Skewness,8.805121014295201,8.499135263984462,-0.3059857503107395,0.3059857503107395,-3.475088528754671
+number_outpatient,diabetic.csv,numeric,increment_decrement_feature,False,number_outpatient,Mutual Information,0.0018853857697300747,0.0018738334626324793,-1.155230709759536e-05,1.155230709759536e-05,-0.6127290914712522
+number_outpatient,diabetic.csv,numeric,increment_decrement_feature,False,number_outpatient,Kendall Tau,0.033196572193027234,0.029580928591664345,-0.0036156436013628883,0.0036156436013628883,-10.891617304157492
+number_outpatient,diabetic.csv,numeric,increment_decrement_feature,False,number_outpatient,Data Statistical Parity,0.029477983721883816,0.024195554855193105,-0.005282428866690711,0.005282428866690711,-17.919912421856555
+number_outpatient,diabetic.csv,numeric,increment_decrement_feature,False,number_outpatient,Unprivileged Positive Probability,0.10737050112660104,0.10743915755651225,6.865642991120413e-05,6.865642991120413e-05,0.06394347534082105
+number_outpatient,diabetic.csv,numeric,increment_decrement_feature,False,number_outpatient,Privileged Positive Probability,0.13684848484848486,0.13163471241170535,-0.005213772436779507,0.005213772436779507,-3.809886855928337
+number_outpatient,diabetic.csv,numeric,increment_decrement_feature,False,number_outpatient,Unprivileged Group Unbalance,0.9564520788422346,0.9570636675414158,0.0006115886991812092,0.0006115886991812092,0.0639434753408163
+number_outpatient,diabetic.csv,numeric,increment_decrement_feature,False,number_outpatient,Privileged Group Unbalance,1.2190407648876627,1.1725966910177994,-0.04644407386986327,0.04644407386986327,-3.8098868559283323
+number_outpatient,diabetic.csv,numeric,scale_values,False,number_outpatient,Gini Index,0.9552446287291956,0.9528362853722427,-0.0024083433569528356,0.0024083433569528356,-0.25211796900200967
+number_outpatient,diabetic.csv,numeric,scale_values,False,number_outpatient,Shannon Entropy,0.6992942645843241,0.6993061869706334,1.1922386309315414e-05,1.1922386309315414e-05,0.0017049169302714563
+number_outpatient,diabetic.csv,numeric,scale_values,False,number_outpatient,Simpson Diversity,0.704805968251133,0.7048167763676125,1.0808116479577023e-05,1.0808116479577023e-05,0.001533488217529669
+number_outpatient,diabetic.csv,numeric,scale_values,False,number_outpatient,Imbalance Ratio,1.2049208969431156e-05,1.2049208969431156e-05,0.0,0.0,0.0
+number_outpatient,diabetic.csv,numeric,scale_values,False,number_outpatient,Kurtosis,149.59301154368387,154.39468676983407,4.801675226150195,4.801675226150195,3.2098258980153087
+number_outpatient,diabetic.csv,numeric,scale_values,False,number_outpatient,Skewness,8.805121014295201,8.918720177409048,0.11359916311384666,0.11359916311384666,1.2901488001064074
+number_outpatient,diabetic.csv,numeric,scale_values,False,number_outpatient,Mutual Information,0.0018853857697300747,0.0017767585502221905,-0.00010862721950788412,0.00010862721950788412,-5.7615381028061945
+number_outpatient,diabetic.csv,numeric,scale_values,False,number_outpatient,Kendall Tau,0.033196572193027234,0.03319163650761675,-4.935685410482893e-06,4.935685410482893e-06,-0.014868057405998105
+number_outpatient,diabetic.csv,numeric,scale_values,False,number_outpatient,Data Statistical Parity,0.029477983721883816,0.029477983721883816,0.0,0.0,0.0
+number_outpatient,diabetic.csv,numeric,scale_values,False,number_outpatient,Unprivileged Positive Probability,0.10737050112660104,0.10737050112660104,0.0,0.0,0.0
+number_outpatient,diabetic.csv,numeric,scale_values,False,number_outpatient,Privileged Positive Probability,0.13684848484848486,0.13684848484848486,0.0,0.0,0.0
+number_outpatient,diabetic.csv,numeric,scale_values,False,number_outpatient,Unprivileged Group Unbalance,0.9564520788422346,0.9564520788422346,0.0,0.0,0.0
+number_outpatient,diabetic.csv,numeric,scale_values,False,number_outpatient,Privileged Group Unbalance,1.2190407648876627,1.2190407648876627,0.0,0.0,0.0
+number_emergency,diabetic.csv,numeric,increment_decrement_feature,False,number_emergency,Gini Index,0.9576443477521945,0.9514671738656164,-0.0061771738865781245,0.0061771738865781245,-0.6450384112930163
+number_emergency,diabetic.csv,numeric,increment_decrement_feature,False,number_emergency,Shannon Entropy,0.48135471001486513,0.6723525068315603,0.1909977968166952,0.1909977968166952,39.67922050888353
+number_emergency,diabetic.csv,numeric,increment_decrement_feature,False,number_emergency,Simpson Diversity,0.792040017972786,0.7016020995779106,-0.09043791839487536,0.09043791839487536,-11.41835214669453
+number_emergency,diabetic.csv,numeric,increment_decrement_feature,False,number_emergency,Imbalance Ratio,1.1339154099104207e-05,1.2086783102677223e-05,7.476290035730158e-07,7.476290035730158e-07,6.593340182510427
+number_emergency,diabetic.csv,numeric,increment_decrement_feature,False,number_emergency,Kurtosis,1172.9612527697063,688.366270840897,-484.5949819288094,484.5949819288094,-41.313809879443006
+number_emergency,diabetic.csv,numeric,increment_decrement_feature,False,number_emergency,Skewness,22.662540808576743,15.5923125832112,-7.070228225365543,7.070228225365543,-31.19786208036207
+number_emergency,diabetic.csv,numeric,increment_decrement_feature,False,number_emergency,Mutual Information,0.004515992923971979,0.00411309360152079,-0.000402899322451189,0.000402899322451189,-8.921611021853074
+number_emergency,diabetic.csv,numeric,increment_decrement_feature,False,number_emergency,Kendall Tau,0.0625529680674392,0.04658277575638592,-0.015970192311053275,0.015970192311053275,-25.530670733058734
+number_emergency,diabetic.csv,numeric,increment_decrement_feature,False,number_emergency,Data Statistical Parity,0.0609981212397043,0.0393072132598776,-0.0216909079798267,0.0216909079798267,-35.55996076434542
+number_emergency,diabetic.csv,numeric,increment_decrement_feature,False,number_emergency,Unprivileged Positive Probability,0.10532940242657898,0.10563848431739892,0.0003090818908199344,0.0003090818908199344,0.2934431257553021
+number_emergency,diabetic.csv,numeric,increment_decrement_feature,False,number_emergency,Privileged Positive Probability,0.16632752366628328,0.14494569757727652,-0.021381826089006767,0.021381826089006767,-12.855254270427846
+number_emergency,diabetic.csv,numeric,increment_decrement_feature,False,number_emergency,Unprivileged Group Unbalance,0.9382700542239791,0.94102334319912,0.002753288975140822,0.002753288975140822,0.2934431257553031
+number_emergency,diabetic.csv,numeric,increment_decrement_feature,False,number_emergency,Privileged Group Unbalance,1.4816388496847994,1.2911704081883761,-0.19046844149642328,0.19046844149642328,-12.855254270427851
+number_emergency,diabetic.csv,numeric,scale_values,False,number_emergency,Gini Index,0.9576443477521945,0.9588841899016249,0.0012398421494304035,0.0012398421494304035,0.12946791283638756
+number_emergency,diabetic.csv,numeric,scale_values,False,number_emergency,Shannon Entropy,0.48135471001486513,0.4812763092312971,-7.840078356802227e-05,7.840078356802227e-05,-0.01628752808206678
+number_emergency,diabetic.csv,numeric,scale_values,False,number_emergency,Simpson Diversity,0.792040017972786,0.7920429255811955,2.9076084094858956e-06,2.9076084094858956e-06,0.0003671037250021626
+number_emergency,diabetic.csv,numeric,scale_values,False,number_emergency,Imbalance Ratio,1.1339154099104207e-05,1.1339154099104207e-05,0.0,0.0,0.0
+number_emergency,diabetic.csv,numeric,scale_values,False,number_emergency,Kurtosis,1172.9612527697063,1168.9796950583293,-3.981557711377036,3.981557711377036,-0.33944494773168404
+number_emergency,diabetic.csv,numeric,scale_values,False,number_emergency,Skewness,22.662540808576743,22.56281103734903,-0.09972977122771454,0.09972977122771454,-0.4400643867344801
+number_emergency,diabetic.csv,numeric,scale_values,False,number_emergency,Mutual Information,0.004515992923971979,0.004378869433404375,-0.0001371234905676033,0.0001371234905676033,-3.036397374312054
+number_emergency,diabetic.csv,numeric,scale_values,False,number_emergency,Kendall Tau,0.0625529680674392,0.06254955086406697,-3.4172033722273953e-06,3.4172033722273953e-06,-0.00546289565115961
+number_emergency,diabetic.csv,numeric,scale_values,False,number_emergency,Data Statistical Parity,0.0609981212397043,0.0609981212397043,0.0,0.0,0.0
+number_emergency,diabetic.csv,numeric,scale_values,False,number_emergency,Unprivileged Positive Probability,0.10532940242657898,0.10532940242657898,0.0,0.0,0.0
+number_emergency,diabetic.csv,numeric,scale_values,False,number_emergency,Privileged Positive Probability,0.16632752366628328,0.16632752366628328,0.0,0.0,0.0
+number_emergency,diabetic.csv,numeric,scale_values,False,number_emergency,Unprivileged Group Unbalance,0.9382700542239791,0.9382700542239791,0.0,0.0,0.0
+number_emergency,diabetic.csv,numeric,scale_values,False,number_emergency,Privileged Group Unbalance,1.4816388496847994,1.4816388496847994,0.0,0.0,0.0
+number_inpatient,diabetic.csv,numeric,increment_decrement_feature,False,number_inpatient,Gini Index,0.891136155546717,0.8939188351609326,0.002782679614215633,0.002782679614215633,0.31226200361138345
+number_inpatient,diabetic.csv,numeric,increment_decrement_feature,False,number_inpatient,Shannon Entropy,1.0805489598615499,1.0490477303175147,-0.031501229544035114,0.031501229544035114,-2.915298678189589
+number_inpatient,diabetic.csv,numeric,increment_decrement_feature,False,number_inpatient,Simpson Diversity,0.4820096046827961,0.49962740531742766,0.017617800634631586,0.017617800634631586,3.655072526246779
+number_inpatient,diabetic.csv,numeric,increment_decrement_feature,False,number_inpatient,Imbalance Ratio,1.5194797301404e-05,1.4825796886582654e-05,-3.6900041482134604e-07,3.6900041482134604e-07,-2.4284655300222426
+number_inpatient,diabetic.csv,numeric,increment_decrement_feature,False,number_inpatient,Kurtosis,23.500790081976586,24.353418076497935,0.8526279945213489,0.8526279945213489,3.628082254031336
+number_inpatient,diabetic.csv,numeric,increment_decrement_feature,False,number_inpatient,Skewness,3.5971318582266214,3.6857366670714877,0.08860480884486632,0.08860480884486632,2.46320714216321
+number_inpatient,diabetic.csv,numeric,increment_decrement_feature,False,number_inpatient,Mutual Information,0.012751905124634533,0.011993422993300085,-0.0007584821313344481,0.0007584821313344481,-5.947990703516044
+number_inpatient,diabetic.csv,numeric,increment_decrement_feature,False,number_inpatient,Kendall Tau,0.13179319119245733,0.12958928030723416,-0.002203910885223176,0.002203910885223176,-1.6722494275177004
+number_inpatient,diabetic.csv,numeric,increment_decrement_feature,False,number_inpatient,Data Statistical Parity,0.08115228464327302,0.08115216980370174,-1.148395712829986e-07,1.148395712829986e-07,-0.00014151119933074864
+number_inpatient,diabetic.csv,numeric,increment_decrement_feature,False,number_inpatient,Unprivileged Positive Probability,0.08478696894183431,0.08612305411415863,0.0013360851723243222,0.0013360851723243222,1.5758142896238048
+number_inpatient,diabetic.csv,numeric,increment_decrement_feature,False,number_inpatient,Privileged Positive Probability,0.16593925358510733,0.16727522391786037,0.0013359703327530392,0.0013359703327530392,0.8050960239301327
+number_inpatient,diabetic.csv,numeric,increment_decrement_feature,False,number_inpatient,Unprivileged Group Unbalance,0.7552788880768128,0.7671806807216389,0.011901792644826159,0.011901792644826159,1.5758142896237997
+number_inpatient,diabetic.csv,numeric,increment_decrement_feature,False,number_inpatient,Privileged Group Unbalance,1.4781801555146463,1.490080925173219,0.011900769658572674,0.011900769658572674,0.805096023930133
+number_inpatient,diabetic.csv,numeric,scale_values,False,number_inpatient,Gini Index,0.891136155546717,0.885691958228217,-0.005444197318499988,0.005444197318499988,-0.6109276662846143
+number_inpatient,diabetic.csv,numeric,scale_values,False,number_inpatient,Shannon Entropy,1.0805489598615499,1.080337117022226,-0.00021184283932385028,0.00021184283932385028,-0.01960511251160647
+number_inpatient,diabetic.csv,numeric,scale_values,False,number_inpatient,Simpson Diversity,0.4820096046827961,0.4820692190399971,5.961435720103214e-05,5.961435720103214e-05,0.012367877449301769
+number_inpatient,diabetic.csv,numeric,scale_values,False,number_inpatient,Imbalance Ratio,1.5194797301404e-05,3.0389594602808e-05,1.5194797301404e-05,1.5194797301404e-05,100.0
+number_inpatient,diabetic.csv,numeric,scale_values,False,number_inpatient,Kurtosis,23.500790081976586,24.600235853641482,1.0994457716648967,1.0994457716648967,4.678335357363548
+number_inpatient,diabetic.csv,numeric,scale_values,False,number_inpatient,Skewness,3.5971318582266214,3.66369920153347,0.06656734330684877,0.06656734330684877,1.8505672277375547
+number_inpatient,diabetic.csv,numeric,scale_values,False,number_inpatient,Mutual Information,0.012751905124634533,0.012810454466215315,5.854934158078251e-05,5.854934158078251e-05,0.45914191650998915
+number_inpatient,diabetic.csv,numeric,scale_values,False,number_inpatient,Kendall Tau,0.13179319119245733,0.13176118209149912,-3.200910095821352e-05,3.200910095821352e-05,-0.024287370742446548
+number_inpatient,diabetic.csv,numeric,scale_values,False,number_inpatient,Data Statistical Parity,0.08115228464327302,0.08115228464327302,0.0,0.0,0.0
+number_inpatient,diabetic.csv,numeric,scale_values,False,number_inpatient,Unprivileged Positive Probability,0.08478696894183431,0.08478696894183431,0.0,0.0,0.0
+number_inpatient,diabetic.csv,numeric,scale_values,False,number_inpatient,Privileged Positive Probability,0.16593925358510733,0.16593925358510733,0.0,0.0,0.0
+number_inpatient,diabetic.csv,numeric,scale_values,False,number_inpatient,Unprivileged Group Unbalance,0.7552788880768128,0.7552788880768128,0.0,0.0,0.0
+number_inpatient,diabetic.csv,numeric,scale_values,False,number_inpatient,Privileged Group Unbalance,1.4781801555146463,1.4781801555146463,0.0,0.0,0.0
+A1Cresult,diabetic.csv,categorical,category_flip,False,A1Cresult,Gini Index,0.6044570974842451,0.4904239494235776,-0.11403314806066756,0.11403314806066756,-18.865383256359195
+A1Cresult,diabetic.csv,categorical,category_flip,False,A1Cresult,Shannon Entropy,0.6256204724216072,0.8894882389801646,0.26386776655855737,0.26386776655855737,42.17697121342541
+A1Cresult,diabetic.csv,categorical,category_flip,False,A1Cresult,Simpson Diversity,0.7044512331556955,0.5499674901912002,-0.1544837429644953,0.1544837429644953,-21.929657539594626
+A1Cresult,diabetic.csv,categorical,category_flip,False,A1Cresult,Imbalance Ratio,0.0449955969456072,0.10832164627796215,0.06332604933235494,0.06332604933235494,140.73832470520716
+A1Cresult,diabetic.csv,categorical,category_flip,False,A1Cresult,Mutual Information,0.00017259762329211933,8.501056924351685e-05,-8.758705404860248e-05,8.758705404860248e-05,-50.746384786749054
+A1Cresult,diabetic.csv,categorical,category_flip,False,A1Cresult,Data Statistical Parity,0.017785413108049028,0.010948491190778675,-0.006836921917270353,0.006836921917270353,-38.4411757867812
+A1Cresult,diabetic.csv,categorical,category_flip,False,A1Cresult,Unprivileged Positive Probability,0.09704383282364934,0.10380219267553067,0.006758359851881335,0.006758359851881335,6.964234259134022
+A1Cresult,diabetic.csv,categorical,category_flip,False,A1Cresult,Privileged Positive Probability,0.11482924593169837,0.11475068386630935,-7.856206538901789e-05,7.856206538901789e-05,-0.06841642540764173
+A1Cresult,diabetic.csv,categorical,category_flip,False,A1Cresult,Unprivileged Group Unbalance,0.8644625355110882,0.9246657315665301,0.06020319605544189,0.06020319605544189,6.964234259134031
+A1Cresult,diabetic.csv,categorical,category_flip,False,A1Cresult,Privileged Group Unbalance,1.0228942757169368,1.0221944480177918,-0.0006998276991450059,0.0006998276991450059,-0.0684164254076506
+A1Cresult,diabetic.csv,categorical,add_noise,False,A1Cresult,Gini Index,0.6044570974842451,0.7273564471872394,0.12289934970299421,0.12289934970299421,20.332187381784777
+A1Cresult,diabetic.csv,categorical,add_noise,False,A1Cresult,Shannon Entropy,0.6256204724216072,0.9506570722839106,0.3250365998623034,0.3250365998623034,51.954278063212165
+A1Cresult,diabetic.csv,categorical,add_noise,False,A1Cresult,Simpson Diversity,0.7044512331556955,0.5772122915521051,-0.1272389416035904,0.1272389416035904,-18.062136257978338
+A1Cresult,diabetic.csv,categorical,add_noise,False,A1Cresult,Imbalance Ratio,0.0449955969456072,0.004358087269021375,-0.04063750967658583,0.04063750967658583,-90.31441393190175
+A1Cresult,diabetic.csv,categorical,add_noise,False,A1Cresult,Mutual Information,0.00017259762329211933,0.00018586386318172454,1.3266239889605201e-05,1.3266239889605201e-05,7.686223967958269
+A1Cresult,diabetic.csv,categorical,add_noise,False,A1Cresult,Data Statistical Parity,0.017785413108049028,0.022447255411189512,0.004661842303140484,0.004661842303140484,26.211605402804533
+A1Cresult,diabetic.csv,categorical,add_noise,False,A1Cresult,Unprivileged Positive Probability,0.09704383282364934,0.09638009049773756,-0.0006637423259117786,0.0006637423259117786,-0.6839613673523686
+A1Cresult,diabetic.csv,categorical,add_noise,False,A1Cresult,Privileged Positive Probability,0.11482924593169837,0.11882734590892707,0.003998099977228706,0.003998099977228706,3.481778483163442
+A1Cresult,diabetic.csv,categorical,add_noise,False,A1Cresult,Unprivileged Group Unbalance,0.8644625355110882,0.8585499457329576,-0.005912589778130584,0.005912589778130584,-0.6839613673523673
+A1Cresult,diabetic.csv,categorical,add_noise,False,A1Cresult,Privileged Group Unbalance,1.0228942757169368,1.0585091885143596,0.03561491279742279,0.03561491279742279,3.4817784831634375
+metformin,diabetic.csv,categorical,category_flip,False,metformin,Gini Index,0.6410275094730282,0.521637200607078,-0.11939030886595026,0.11939030886595026,-18.62483389583356
+metformin,diabetic.csv,categorical,category_flip,False,metformin,Shannon Entropy,0.5611802789141999,0.8790573814362301,0.3178771025220303,0.3178771025220303,56.64438228960488
+metformin,diabetic.csv,categorical,category_flip,False,metformin,Simpson Diversity,0.6786685084697397,0.5335778392247394,-0.14509066924500025,0.14509066924500025,-21.378724286493032
+metformin,diabetic.csv,categorical,category_flip,False,metformin,Imbalance Ratio,0.007027459610863802,0.07243818789731227,0.06541072828644846,0.06541072828644846,930.7876801643873
+metformin,diabetic.csv,categorical,category_flip,False,metformin,Mutual Information,0.0003077081424658571,0.00014565372929714604,-0.00016205441316871107,0.00016205441316871107,-52.6649739815359
+metformin,diabetic.csv,categorical,category_flip,False,metformin,Data Statistical Parity,0.03822454522724081,0.013629300392534488,-0.02459524483470632,0.02459524483470632,-64.34411368007189
+metformin,diabetic.csv,categorical,category_flip,False,metformin,Unprivileged Positive Probability,0.08277189605389798,0.10151412664550705,0.018742230591609066,0.018742230591609066,22.643229749630024
+metformin,diabetic.csv,categorical,category_flip,False,metformin,Privileged Positive Probability,0.12099644128113879,0.11514342703804153,-0.005853014243097254,0.005853014243097254,-4.837344124442143
+metformin,diabetic.csv,categorical,category_flip,False,metformin,Unprivileged Group Unbalance,0.7373287003393744,0.9042837319671799,0.16695503162780556,0.16695503162780556,22.643229749630013
+metformin,diabetic.csv,categorical,category_flip,False,metformin,Privileged Group Unbalance,1.0778314023085631,1.0256929882975976,-0.05213841401096553,0.05213841401096553,-4.837344124442133
+metformin,diabetic.csv,categorical,add_noise,False,metformin,Gini Index,0.6410275094730282,0.7293463574608983,0.08831884798787004,0.08831884798787004,13.777700127171553
+metformin,diabetic.csv,categorical,add_noise,False,metformin,Shannon Entropy,0.5611802789141999,0.8825583803347112,0.3213781014205114,0.3213781014205114,57.268245784105254
+metformin,diabetic.csv,categorical,add_noise,False,metformin,Simpson Diversity,0.6786685084697397,0.5561551675863583,-0.1225133408833814,0.1225133408833814,-18.05201499029684
+metformin,diabetic.csv,categorical,add_noise,False,metformin,Imbalance Ratio,0.007027459610863802,0.0006672597864768683,-0.006360199824386934,0.006360199824386934,-90.5049644761338
+metformin,diabetic.csv,categorical,add_noise,False,metformin,Mutual Information,0.0003077081424658571,0.000318870485411747,1.1162342945889893e-05,1.1162342945889893e-05,3.6275747714828355
+metformin,diabetic.csv,categorical,add_noise,False,metformin,Data Statistical Parity,0.03822454522724081,0.06306143727943536,0.024836892052194554,0.024836892052194554,64.97629181600959
+metformin,diabetic.csv,categorical,add_noise,False,metformin,Unprivileged Positive Probability,0.08277189605389798,0.08277189605389798,0.0,0.0,0.0
+metformin,diabetic.csv,categorical,add_noise,False,metformin,Privileged Positive Probability,0.12099644128113879,0.14583333333333334,0.024836892052194554,0.024836892052194554,20.526960784313733
+metformin,diabetic.csv,categorical,add_noise,False,metformin,Unprivileged Group Unbalance,0.7373287003393744,0.7373287003393744,0.0,0.0,0.0
+metformin,diabetic.csv,categorical,add_noise,False,metformin,Privileged Group Unbalance,1.0778314023085631,1.2990774315814608,0.22124602927289772,0.22124602927289772,20.52696078431375
+chlorpropamide,diabetic.csv,categorical,category_flip,False,chlorpropamide,Gini Index,0.7495326304363121,0.6084020986401053,-0.14113053179620683,0.14113053179620683,-18.82913779404814
+chlorpropamide,diabetic.csv,categorical,category_flip,False,chlorpropamide,Shannon Entropy,0.007161875239775607,0.5675843257335556,0.5604224504937799,0.5604224504937799,7825.079769350168
+chlorpropamide,diabetic.csv,categorical,category_flip,False,chlorpropamide,Simpson Diversity,0.998292685315452,0.7411805527327198,-0.25711213258273224,0.25711213258273224,-25.75518546462023
+chlorpropamide,diabetic.csv,categorical,category_flip,False,chlorpropamide,Imbalance Ratio,1.0059552551102527e-05,0.05426929392446634,0.05425923437191524,0.05425923437191524,539380.197044335
+chlorpropamide,diabetic.csv,categorical,category_flip,False,chlorpropamide,Mutual Information,1.8988681548339875e-05,1.9002401099033062e-06,-1.708844143843657e-05,1.708844143843657e-05,-89.99277487978391
+chlorpropamide,diabetic.csv,categorical,category_flip,False,chlorpropamide,Data Statistical Parity,0.04820228057794451,0.0032554479861542918,-0.04494683259179022,0.04494683259179022,-93.24627808659358
+chlorpropamide,diabetic.csv,categorical,category_flip,False,chlorpropamide,Unprivileged Positive Probability,0.0641025641025641,0.10961825549157603,0.04551569138901193,0.04551569138901193,71.00447856685862
+chlorpropamide,diabetic.csv,categorical,category_flip,False,chlorpropamide,Privileged Positive Probability,0.11230484468050861,0.11287370347773032,0.0005688587972217107,0.0005688587972217107,0.5065309505035455
+chlorpropamide,diabetic.csv,categorical,category_flip,False,chlorpropamide,Unprivileged Group Unbalance,0.5710230468489936,0.9764749837607104,0.40545193691171677,0.40545193691171677,71.00447856685864
+chlorpropamide,diabetic.csv,categorical,category_flip,False,chlorpropamide,Privileged Group Unbalance,1.0004070115317256,1.0054743826761414,0.0050673711444158,0.0050673711444158,0.5065309505035491
+chlorpropamide,diabetic.csv,categorical,add_noise,False,chlorpropamide,Gini Index,0.7495326304363121,0.8280381534379304,0.07850552300161828,0.07850552300161828,10.473929995004921
+chlorpropamide,diabetic.csv,categorical,add_noise,False,chlorpropamide,Shannon Entropy,0.007161875239775607,0.33223339731638735,0.3250715220766117,0.3250715220766117,4538.9162920799035
+chlorpropamide,diabetic.csv,categorical,add_noise,False,chlorpropamide,Simpson Diversity,0.998292685315452,0.8185807439070535,-0.17971194140839852,0.17971194140839852,-18.001929098740323
+chlorpropamide,diabetic.csv,categorical,add_noise,False,chlorpropamide,Imbalance Ratio,1.0059552551102527e-05,1.1177430532269242e-05,1.1178779811667151e-06,1.1178779811667151e-06,11.112601435182082
+chlorpropamide,diabetic.csv,categorical,add_noise,False,chlorpropamide,Mutual Information,1.8988681548339875e-05,2.4187051515295885e-05,5.19836996695601e-06,5.19836996695601e-06,27.376150122494884
+chlorpropamide,diabetic.csv,categorical,add_noise,False,chlorpropamide,Data Statistical Parity,0.04820228057794451,0.04301168414071639,-0.0051905964372281205,0.0051905964372281205,-10.768362772451757
+chlorpropamide,diabetic.csv,categorical,add_noise,False,chlorpropamide,Unprivileged Positive Probability,0.0641025641025641,0.06944444444444445,0.005341880341880351,0.005341880341880351,8.333333333333348
+chlorpropamide,diabetic.csv,categorical,add_noise,False,chlorpropamide,Privileged Positive Probability,0.11230484468050861,0.11245612858516084,0.00015128390465223018,0.00015128390465223018,0.13470826221487728
+chlorpropamide,diabetic.csv,categorical,add_noise,False,chlorpropamide,Unprivileged Group Unbalance,0.5710230468489936,0.6186083007530765,0.04758525390408286,0.04758525390408286,8.333333333333343
+chlorpropamide,diabetic.csv,categorical,add_noise,False,chlorpropamide,Privileged Group Unbalance,1.0004070115317256,1.0017546424320358,0.0013476309003102038,0.0013476309003102038,0.1347082622148802
+glipizide,diabetic.csv,categorical,category_flip,False,glipizide,Gini Index,0.6784271255264189,0.5514835214537706,-0.12694360407264837,0.12694360407264837,-18.711457619585556
+glipizide,diabetic.csv,categorical,category_flip,False,glipizide,Shannon Entropy,0.4267062669047712,0.7912451576318128,0.3645388907270416,0.3645388907270416,85.43087341353635
+glipizide,diabetic.csv,categorical,category_flip,False,glipizide,Simpson Diversity,0.7788080448922947,0.5986563951439886,-0.1801516497483061,0.1801516497483061,-23.131714025016294
+glipizide,diabetic.csv,categorical,category_flip,False,glipizide,Imbalance Ratio,0.006246196594445018,0.06701509564110048,0.06076889904665546,0.06076889904665546,972.8944346820523
+glipizide,diabetic.csv,categorical,category_flip,False,glipizide,Mutual Information,5.836670691134957e-05,3.364910907618576e-05,-2.4717597835163807e-05,2.4717597835163807e-05,-42.34879633128214
+glipizide,diabetic.csv,categorical,category_flip,False,glipizide,Data Statistical Parity,0.042611734852736866,0.012182992586793062,-0.030428742265943803,0.030428742265943803,-71.40930161868175
+glipizide,diabetic.csv,categorical,category_flip,False,glipizide,Unprivileged Positive Probability,0.1118000298531455,0.11104513064133016,-0.0007548992118153325,0.0007548992118153325,-0.6752227283006342
+glipizide,diabetic.csv,categorical,category_flip,False,glipizide,Privileged Positive Probability,0.15441176470588236,0.12322812322812322,-0.031183641477759136,0.031183641477759136,-20.1951201951202
+glipizide,diabetic.csv,categorical,category_flip,False,glipizide,Unprivileged Group Unbalance,0.9959101414790048,0.9891855298502876,-0.006724611628717181,0.006724611628717181,-0.675222728300628
+glipizide,diabetic.csv,categorical,category_flip,False,glipizide,Privileged Group Unbalance,1.3754937510862526,1.0977111347780164,-0.2777826163082362,0.2777826163082362,-20.1951201951202
+glipizide,diabetic.csv,categorical,add_noise,False,glipizide,Gini Index,0.6784271255264189,0.7826919984320504,0.10426487290563147,0.10426487290563147,15.368617937369198
+glipizide,diabetic.csv,categorical,add_noise,False,glipizide,Shannon Entropy,0.4267062669047712,0.7517683912851882,0.32506212438041704,0.32506212438041704,76.17936496183727
+glipizide,diabetic.csv,categorical,add_noise,False,glipizide,Simpson Diversity,0.7788080448922947,0.6388738265130188,-0.1399342183792759,0.1399342183792759,-17.96774176859307
+glipizide,diabetic.csv,categorical,add_noise,False,glipizide,Imbalance Ratio,0.006246196594445018,0.0008418152598148006,-0.005404381334630217,0.005404381334630217,-86.52275433399808
+glipizide,diabetic.csv,categorical,add_noise,False,glipizide,Mutual Information,5.836670691134957e-05,5.962973909740758e-05,1.2630321860580091e-06,1.2630321860580091e-06,2.1639599917404437
+glipizide,diabetic.csv,categorical,add_noise,False,glipizide,Data Statistical Parity,0.042611734852736866,0.0430288527990971,0.0004171179463602348,0.0004171179463602348,0.9788804605157825
+glipizide,diabetic.csv,categorical,add_noise,False,glipizide,Unprivileged Positive Probability,0.1118000298531455,0.11178286268207444,-1.7167171071058585e-05,1.7167171071058585e-05,-0.015355247305039595
+glipizide,diabetic.csv,categorical,add_noise,False,glipizide,Privileged Positive Probability,0.15441176470588236,0.15481171548117154,0.0003999507752891762,0.0003999507752891762,0.259015740187276
+glipizide,diabetic.csv,categorical,add_noise,False,glipizide,Unprivileged Group Unbalance,0.9959101414790048,0.9957572170138448,-0.00015292446516002034,0.00015292446516002034,-0.015355247305034517
+glipizide,diabetic.csv,categorical,add_noise,False,glipizide,Privileged Group Unbalance,1.3754937510862526,1.3790564964068583,0.0035627453206057424,0.0035627453206057424,0.2590157401872729
+rosiglitazone,diabetic.csv,categorical,category_flip,False,rosiglitazone,Gini Index,0.7169826017910808,0.582355040053069,-0.13462756173801171,0.13462756173801171,-18.776963541611906
+rosiglitazone,diabetic.csv,categorical,category_flip,False,rosiglitazone,Shannon Entropy,0.24649429431975334,0.6895789766461612,0.44308468232640785,0.44308468232640785,179.75453896374444
+rosiglitazone,diabetic.csv,categorical,category_flip,False,rosiglitazone,Simpson Diversity,0.8823444381270608,0.6661688057881561,-0.2161756323389047,0.2161756323389047,-24.500141101107573
+rosiglitazone,diabetic.csv,categorical,category_flip,False,rosiglitazone,Imbalance Ratio,0.0009006497544657217,0.057893099371538796,0.056992449617073074,0.056992449617073074,6327.925959507068
+rosiglitazone,diabetic.csv,categorical,category_flip,False,rosiglitazone,Mutual Information,3.037042294976375e-05,8.59558318632575e-06,-2.1774839763438e-05,2.1774839763438e-05,-71.69751899555743
+rosiglitazone,diabetic.csv,categorical,category_flip,False,rosiglitazone,Data Statistical Parity,0.053239684139476134,0.005120162365079756,-0.04811952177439638,0.04811952177439638,-90.38280852368307
+rosiglitazone,diabetic.csv,categorical,category_flip,False,rosiglitazone,Unprivileged Positive Probability,0.05952380952380952,0.10877042132416165,0.04924661180035213,0.04924661180035213,82.73430782459158
+rosiglitazone,diabetic.csv,categorical,category_flip,False,rosiglitazone,Privileged Positive Probability,0.11276349366328565,0.1138905836892414,0.0011270900259557487,0.0011270900259557487,0.9995167667660821
+rosiglitazone,diabetic.csv,categorical,category_flip,False,rosiglitazone,Unprivileged Group Unbalance,0.5302356863597798,0.968922511308516,0.43868682494873623,0.43868682494873623,82.7343078245916
+rosiglitazone,diabetic.csv,categorical,category_flip,False,rosiglitazone,Privileged Group Unbalance,1.0044926381091666,1.0145327104479986,0.010040072338832084,0.010040072338832084,0.9995167667660843
+rosiglitazone,diabetic.csv,categorical,add_noise,False,rosiglitazone,Gini Index,0.7169826017910808,0.8171341199883408,0.10015151819726009,0.10015151819726009,13.968472588745314
+rosiglitazone,diabetic.csv,categorical,add_noise,False,rosiglitazone,Shannon Entropy,0.24649429431975334,0.571566871139304,0.3250725768195507,0.3250725768195507,131.87833727212578
+rosiglitazone,diabetic.csv,categorical,add_noise,False,rosiglitazone,Simpson Diversity,0.8823444381270608,0.7236705827289092,-0.1586738553981516,0.1586738553981516,-17.983210245532483
+rosiglitazone,diabetic.csv,categorical,add_noise,False,rosiglitazone,Imbalance Ratio,0.0009006497544657217,0.0001072066706372841,-0.0007934430838284376,0.0007934430838284376,-88.09674125755127
+rosiglitazone,diabetic.csv,categorical,add_noise,False,rosiglitazone,Mutual Information,3.037042294976375e-05,3.86044637074875e-05,8.23404075772375e-06,8.23404075772375e-06,27.11203848344102
+rosiglitazone,diabetic.csv,categorical,add_noise,False,rosiglitazone,Data Statistical Parity,0.053239684139476134,0.05959102640460592,0.006351342265129782,0.006351342265129782,11.929714399677275
+rosiglitazone,diabetic.csv,categorical,add_noise,False,rosiglitazone,Unprivileged Positive Probability,0.05952380952380952,0.05333333333333334,-0.006190476190476184,0.006190476190476184,-10.39999999999999
+rosiglitazone,diabetic.csv,categorical,add_noise,False,rosiglitazone,Privileged Positive Probability,0.11276349366328565,0.11292435973793925,0.00016086607465359837,0.00016086607465359837,0.14265793780205863
+rosiglitazone,diabetic.csv,categorical,add_noise,False,rosiglitazone,Unprivileged Group Unbalance,0.5302356863597798,0.4750911749783628,-0.055144511381417016,0.055144511381417016,-10.399999999999984
+rosiglitazone,diabetic.csv,categorical,add_noise,False,rosiglitazone,Privileged Group Unbalance,1.0044926381091666,1.0059256265920664,0.0014329884828998551,0.0014329884828998551,0.14265793780204095
+acarbose,diabetic.csv,categorical,category_flip,False,acarbose,Gini Index,0.7484018976209381,0.6066683083231985,-0.1417335892977396,0.1417335892977396,-18.938165409292825
+acarbose,diabetic.csv,categorical,category_flip,False,acarbose,Shannon Entropy,0.021237581000618195,0.5723935276896299,0.5511559466890117,0.5511559466890117,2595.191734279758
+acarbose,diabetic.csv,categorical,category_flip,False,acarbose,Simpson Diversity,0.993946883190312,0.7384838173553061,-0.2554630658350059,0.2554630658350059,-25.70188308403721
+acarbose,diabetic.csv,categorical,category_flip,False,acarbose,Imbalance Ratio,3.0244679456805557e-05,0.055209532987049614,0.055179288307592805,0.055179288307592805,182442.95955061459
+acarbose,diabetic.csv,categorical,category_flip,False,acarbose,Mutual Information,1.884023528282766e-05,2.161242345076475e-05,2.7721881679370898e-06,2.7721881679370898e-06,14.714190806650173
+acarbose,diabetic.csv,categorical,category_flip,False,acarbose,Data Statistical Parity,0.025813467631338224,0.00846838019103767,-0.017345087440300555,0.017345087440300555,-67.19394576512907
+acarbose,diabetic.csv,categorical,category_flip,False,acarbose,Unprivileged Positive Probability,0.08650519031141868,0.10451255853554704,0.018007368224128364,0.018007368224128364,20.81651766709239
+acarbose,diabetic.csv,categorical,category_flip,False,acarbose,Privileged Positive Probability,0.1123186579427569,0.11298093872658471,0.0006622807838278094,0.0006622807838278094,0.5896444953654452
+acarbose,diabetic.csv,categorical,category_flip,False,acarbose,Unprivileged Group Unbalance,0.7705847345021022,0.9309936418996493,0.1604089073975471,0.1604089073975471,20.81651766709239
+acarbose,diabetic.csv,categorical,category_flip,False,acarbose,Privileged Group Unbalance,1.0005300595128224,1.0064296299332163,0.005899570420393907,0.005899570420393907,0.5896444953654388
+acarbose,diabetic.csv,categorical,add_noise,False,acarbose,Gini Index,0.7484018976209381,0.7978802528821123,0.04947835526117417,0.04947835526117417,6.611201203318529
+acarbose,diabetic.csv,categorical,add_noise,False,acarbose,Shannon Entropy,0.021237581000618195,0.3462984780480926,0.32506089704747443,0.32506089704747443,1530.5928534799343
+acarbose,diabetic.csv,categorical,add_noise,False,acarbose,Simpson Diversity,0.993946883190312,0.8149740588298499,-0.17897282436046213,0.17897282436046213,-18.006276531197095
+acarbose,diabetic.csv,categorical,add_noise,False,acarbose,Imbalance Ratio,3.0244679456805557e-05,3.360666756284447e-05,3.3619881060389127e-06,3.3619881060389127e-06,11.11596540753686
+acarbose,diabetic.csv,categorical,add_noise,False,acarbose,Mutual Information,1.884023528282766e-05,2.6052748494669064e-05,7.212513211841403e-06,7.212513211841403e-06,38.28250074146051
+acarbose,diabetic.csv,categorical,add_noise,False,acarbose,Data Statistical Parity,0.025813467631338224,0.02843989977580219,0.0026264321444639666,0.0026264321444639666,10.174658368158989
+acarbose,diabetic.csv,categorical,add_noise,False,acarbose,Unprivileged Positive Probability,0.08650519031141868,0.08745247148288973,0.0009472811714710538,0.0009472811714710538,1.0950570342205384
+acarbose,diabetic.csv,categorical,add_noise,False,acarbose,Privileged Positive Probability,0.1123186579427569,0.11589237125869192,0.0035737133159350204,0.0035737133159350204,3.1817628356602694
+acarbose,diabetic.csv,categorical,add_noise,False,acarbose,Unprivileged Group Unbalance,0.7705847345021022,0.7790230768418971,0.008438342339794902,0.008438342339794902,1.0950570342205348
+acarbose,diabetic.csv,categorical,add_noise,False,acarbose,Privileged Group Unbalance,1.0005300595128224,1.0323645531060108,0.03183449359318846,0.03183449359318846,3.1817628356602596
+miglitol,diabetic.csv,categorical,category_flip,False,miglitol,Gini Index,0.7497638024785662,0.6077889901802136,-0.14197481229835263,0.14197481229835263,-18.93593846875681
+miglitol,diabetic.csv,categorical,category_flip,False,miglitol,Shannon Entropy,0.0036123513437368044,0.5662649192168652,0.5626525678731283,0.5626525678731283,15575.798540434642
+miglitol,diabetic.csv,categorical,category_flip,False,miglitol,Simpson Diversity,0.9992363730516987,0.7419410067894597,-0.2572953662622389,0.2572953662622389,-25.74919940878963
+miglitol,diabetic.csv,categorical,category_flip,False,miglitol,Imbalance Ratio,2.010959730531396e-05,0.05504823754205399,0.05502812794474868,0.05502812794474868,273641.123237249
+miglitol,diabetic.csv,categorical,category_flip,False,miglitol,Mutual Information,2.0258313439765674e-05,5.841376309347751e-06,-1.4416937130417922e-05,1.4416937130417922e-05,-71.16553494585817
+miglitol,diabetic.csv,categorical,category_flip,False,miglitol,Data Statistical Parity,0.04774569792465712,0.0064648445173018515,-0.04128085340735527,0.04128085340735527,-86.45983869059071
+miglitol,diabetic.csv,categorical,category_flip,False,miglitol,Unprivileged Positive Probability,0.06451612903225806,0.11030664395229983,0.04579051492004177,0.04579051492004177,70.97529812606474
+miglitol,diabetic.csv,categorical,category_flip,False,miglitol,Privileged Positive Probability,0.11226182695691518,0.11677148846960168,0.0045096615126865025,0.0045096615126865025,4.017092572720431
+miglitol,diabetic.csv,categorical,category_flip,False,miglitol,Unprivileged Group Unbalance,0.5747070665060839,0.9826071203103383,0.4079000538042543,0.4079000538042543,70.97529812606476
+miglitol,diabetic.csv,categorical,category_flip,False,miglitol,Privileged Group Unbalance,1.0000238113908464,1.0401956936436638,0.040171882252817426,0.040171882252817426,4.017092572720427
+miglitol,diabetic.csv,categorical,add_noise,False,miglitol,Gini Index,0.7497638024785662,0.8283138368672025,0.07855003438863628,0.07855003438863628,10.476637326177375
+miglitol,diabetic.csv,categorical,add_noise,False,miglitol,Shannon Entropy,0.0036123513437368044,0.32867311769557433,0.3250607663518375,0.3250607663518375,8998.592202705779
+miglitol,diabetic.csv,categorical,add_noise,False,miglitol,Simpson Diversity,0.9992363730516987,0.8193818644769076,-0.17985450857479102,0.17985450857479102,-17.999195528232203
+miglitol,diabetic.csv,categorical,add_noise,False,miglitol,Imbalance Ratio,2.010959730531396e-05,1.1171936096525527e-05,-8.937661208788433e-06,8.937661208788433e-06,-44.44475477600268
+miglitol,diabetic.csv,categorical,add_noise,False,miglitol,Mutual Information,2.0258313439765674e-05,2.8304134941452508e-05,8.045821501686835e-06,8.045821501686835e-06,39.71614678393435
+miglitol,diabetic.csv,categorical,add_noise,False,miglitol,Data Statistical Parity,0.04774569792465712,0.003637333004409965,-0.04410836492024715,0.04410836492024715,-92.38186231951266
+miglitol,diabetic.csv,categorical,add_noise,False,miglitol,Unprivileged Positive Probability,0.06451612903225806,0.1118981119427997,0.04738198291054163,0.04738198291054163,73.44207351133953
+miglitol,diabetic.csv,categorical,add_noise,False,miglitol,Privileged Positive Probability,0.11226182695691518,0.11553544494720966,0.003273617990294478,0.003273617990294478,2.9160562223442663
+miglitol,diabetic.csv,categorical,add_noise,False,miglitol,Unprivileged Group Unbalance,0.5747070665060839,0.9967838527643451,0.42207678625826117,0.42207678625826117,73.44207351133953
+miglitol,diabetic.csv,categorical,add_noise,False,miglitol,Privileged Group Unbalance,1.0000238113908464,1.0291850679678334,0.029161256576986982,0.029161256576986982,2.916056222344258
+diabetesMed,diabetic.csv,categorical,category_flip,False,diabetesMed,Gini Index,0.26881790678741213,0.18297267144422213,-0.08584523534319,0.08584523534319,-31.93434409526838
+diabetesMed,diabetic.csv,categorical,category_flip,False,diabetesMed,Shannon Entropy,0.5407007376247773,0.6246084030599341,0.08390766543515682,0.08390766543515682,15.518319025002898
+diabetesMed,diabetic.csv,categorical,category_flip,False,diabetesMed,Simpson Diversity,0.6445261340191315,0.5669579969908707,-0.07756813702826082,0.07756813702826082,-12.034909514772036
+diabetesMed,diabetic.csv,categorical,category_flip,False,diabetesMed,Imbalance Ratio,0.3006981122208858,0.46418742917690686,0.16348931695602104,0.16348931695602104,54.369917971392375
+diabetesMed,diabetic.csv,categorical,category_flip,False,diabetesMed,Mutual Information,0.0003897975332616266,0.0001490482156343842,-0.0002407493176272424,0.0002407493176272424,-61.762658068350284
+diabetesMed,diabetic.csv,categorical,category_flip,False,diabetesMed,Data Statistical Parity,0.0205881832306921,0.011645829512549916,-0.008942353718142185,0.008942353718142185,-43.43439932480908
+diabetesMed,diabetic.csv,categorical,category_flip,False,diabetesMed,Unprivileged Positive Probability,0.09643058997434895,0.10430537061695518,0.00787478064260623,0.00787478064260623,8.166268239882141
+diabetesMed,diabetic.csv,categorical,category_flip,False,diabetesMed,Privileged Positive Probability,0.11701877320504105,0.11595120012950509,-0.0010675730755359547,0.0010675730755359547,-0.9123092357713802
+diabetesMed,diabetic.csv,categorical,category_flip,False,diabetesMed,Unprivileged Group Unbalance,0.8589997930269406,0.929148020305553,0.07014822727861236,0.07014822727861236,8.16626823988214
+diabetesMed,diabetic.csv,categorical,category_flip,False,diabetesMed,Privileged Group Unbalance,1.0423984960595531,1.03288859830646,-0.009509897753093188,0.009509897753093188,-0.9123092357713725
+diabetesMed,diabetic.csv,categorical,add_noise,False,diabetesMed,Gini Index,0.26881790678741213,0.4098378780416714,0.14101997125425925,0.14101997125425925,52.459292217382426
+diabetesMed,diabetic.csv,categorical,add_noise,False,diabetesMed,Shannon Entropy,0.5407007376247773,0.790957035301067,0.25025629767628965,0.25025629767628965,46.28369822013384
+diabetesMed,diabetic.csv,categorical,add_noise,False,diabetesMed,Simpson Diversity,0.6445261340191315,0.537948619183055,-0.10657751483607647,0.10657751483607647,-16.53579416112752
+diabetesMed,diabetic.csv,categorical,add_noise,False,diabetesMed,Imbalance Ratio,0.3006981122208858,0.11135003196373569,-0.18934808025715014,0.18934808025715014,-62.96949417429646
+diabetesMed,diabetic.csv,categorical,add_noise,False,diabetesMed,Mutual Information,0.0003897975332616266,0.00040463697033773366,1.4839437076107076e-05,1.4839437076107076e-05,3.806960231876854
+diabetesMed,diabetic.csv,categorical,add_noise,False,diabetesMed,Data Statistical Parity,0.0205881832306921,0.02661220752043185,0.006024024289739749,0.006024024289739749,29.259620541745306
+diabetesMed,diabetic.csv,categorical,add_noise,False,diabetesMed,Unprivileged Positive Probability,0.09643058997434895,0.09643058997434895,0.0,0.0,0.0
+diabetesMed,diabetic.csv,categorical,add_noise,False,diabetesMed,Privileged Positive Probability,0.11701877320504105,0.1230427974947808,0.006024024289739749,0.006024024289739749,5.1479127021648186
+diabetesMed,diabetic.csv,categorical,add_noise,False,diabetesMed,Unprivileged Group Unbalance,0.8589997930269406,0.8589997930269406,0.0,0.0,0.0
+diabetesMed,diabetic.csv,categorical,add_noise,False,diabetesMed,Privileged Group Unbalance,1.0423984960595531,1.096060260645378,0.053661764585824834,0.053661764585824834,5.147912702164825

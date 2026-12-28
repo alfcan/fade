@@ -15,6 +15,9 @@
         "ignore_features": []
     },
     "diabetic.csv": {
-        "ignore_features": []
+        "ignore_features": [],
+        "fill_missing": {
+            "A1Cresult": "None"
+        }
     }
 }

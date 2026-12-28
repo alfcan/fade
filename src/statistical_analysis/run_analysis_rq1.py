@@ -1,112 +1,143 @@
 import pandas as pd
 import numpy as np
 from pathlib import Path
-from scipy.stats import wilcoxon, rankdata
+from scipy.stats import wilcoxon, rankdata, spearmanr
 from statsmodels.stats.multitest import multipletests
-import glob
 
 # Path Configuration - Robust management of relative paths
 # This script is located in src/statistical_analysis/
 # The project's base path is two levels above.
 SCRIPT_DIR = Path(__file__).resolve().parent
 BASE_DIR = SCRIPT_DIR.parent.parent
-RESULTS_DIR = BASE_DIR / "results"
+RESULTS_DIR = BASE_DIR / "results" / "revision"
+# Results and ranking of the first version of the paper, only for comparison
+ORIGINAL_RESULTS = BASE_DIR / "results" / "results.csv"
+ORIGINAL_ANALYSIS = BASE_DIR / "results" / "fade_analysis.csv"
 
-ALPHA = 0.05
+MAIN_SEED = 42
+THRESHOLDS = [10, 20, 30]  # "fragile" = top X% of each dataset; the paper uses 20
+CONFIG = ['dataset', 'column', 'mutation_type']
 
-def aggregate_results():
-    """Aggregates all CSV files starting with 'results_' in the results folder."""
-    print(f"Aggregating results from {RESULTS_DIR}...")
-    
-    # Find all results_*.csv files
-    csv_files = list(RESULTS_DIR.glob("results_*.csv"))
-    
-    if not csv_files:
-        print("No 'results_*.csv' files found in results folder.")
-        return None
-    
-    print(f"Found {len(csv_files)} files: {[f.name for f in csv_files]}")
-    
-    # Load and concatenate files
-    combined_df = pd.concat([pd.read_csv(f) for f in csv_files], ignore_index=True)
-    
-    # Save the aggregated file
-    output_path = RESULTS_DIR / 'results.csv'
-    combined_df.to_csv(output_path, index=False)
-    print(f"Aggregated results saved to: {output_path}")
-    
-    return combined_df
+# Only these symptoms enter the CFS. The distributional ones (Gini, entropy, Simpson, imbalance
+# ratio, kurtosis, skewness) change by construction when a feature is mutated.
+FAIRNESS_SYMPTOMS = ['Mutual Information', 'Kendall Tau', 'Data Statistical Parity',
+                     'Unprivileged Positive Probability', 'Privileged Positive Probability',
+                     'Unprivileged Group Unbalance', 'Privileged Group Unbalance']
+
+
+def load_results():
+    """Load results/revision/seed_<seed>/results_*.csv for every seed."""
+    frames = []
+    for path in sorted(RESULTS_DIR.glob("seed_*/results_*.csv")):
+        frames.append(pd.read_csv(path).assign(seed=int(path.parent.name.removeprefix("seed_"))))
+    if not frames:
+        raise SystemExit(f"No results in {RESULTS_DIR}. Run `python main.py --paper` first.")
+    return pd.concat(frames, ignore_index=True)
+
+
+def compute_scores(df):
+    """One row per seed and configuration, with the CFS and the values used to study it."""
+    keys = ['seed'] + CONFIG
+    df = df.assign(abs_pct_change=df['symptom_percent_change'].abs())
+    fairness = df[df['symptom_name'].isin(FAIRNESS_SYMPTOMS)]
+    baseline = df.pivot_table(index=keys, columns='symptom_name', values='pre_symptom_value')
+    scores = pd.DataFrame({
+        # Composite Fragility Score: mean absolute change of the fairness symptoms
+        'CFS_Score': fairness.groupby(keys)['symptom_abs_difference'].mean(),
+        # First version of the score: mean percentage change of all symptoms
+        'CFS_Original': df.groupby(keys)['abs_pct_change'].mean(),
+        'Baseline_IR': baseline['Imbalance Ratio'],
+        'Baseline_DSP': baseline['Data Statistical Parity'],
+    })
+    # Without two groups of at least 30 rows there is no fairness to measure
+    return scores.dropna(subset=['Baseline_DSP']).reset_index()
+
+
+def in_top(scores, column, percent):
+    """True for the configurations in the top `percent`% of their dataset, within each seed."""
+    limit = scores.groupby(['seed', 'dataset'])[column].transform(lambda x: x.quantile(1 - percent / 100))
+    return scores[column] > limit
+
 
 def main():
     print("="*80)
-    print("   FADE - NORMALIZED FRAGILITY ANALYSIS")
+    print("   FADE - FRAGILITY ANALYSIS (RQ1)")
     print("="*80)
 
-    # 1. Data Loading (with Dynamic Aggregation)
-    df = aggregate_results()
-    
-    if df is None:
-        # Attempt to load an existing results.csv if aggregation fails (no files found)
-        results_csv = RESULTS_DIR / 'results.csv'
-        if results_csv.exists():
-            print(f"Loading existing {results_csv}...")
-            df = pd.read_csv(results_csv)
-        else:
-            print("Error: No data found to analyze.")
-            return
+    # 1. Data Loading
+    all_runs = load_results()
+    seeds = sorted(all_runs['seed'].unique())
+    if MAIN_SEED not in seeds:
+        raise SystemExit(f"The run with the main seed ({MAIN_SEED}) is missing.")
+    configurations = all_runs.drop_duplicates(['seed'] + CONFIG).groupby('seed').size()
+    print(f"Configurations per seed: {configurations.to_dict()}")
+    if configurations.nunique() > 1:
+        print("WARNING: the seeds do not cover the same configurations. Some runs are incomplete.")
 
-    # Cleaning: Remove cases with infinite percentages or NaN (division by zero)
-    df = df.replace([np.inf, -np.inf], np.nan).dropna(subset=['symptom_percent_change'])
-    
-    # 2. Composite Fragility Score (CFS) Calculation
-    df['abs_pct_change'] = df['symptom_percent_change'].abs()
+    # 2. Composite Fragility Score (CFS) and fragile configurations
+    scores = compute_scores(all_runs)
+    for percent in THRESHOLDS:
+        scores[f'Top_{percent}'] = in_top(scores, 'CFS_Score', percent)
+    scores['Top_20_Original_CFS'] = in_top(scores, 'CFS_Original', 20)
 
-    # Group by Experiment (Dataset + Feature + Mutation)
-    experiment_fragility = df.groupby(['dataset', 'column', 'mutation_type', 'column_type'])['abs_pct_change'].agg(
-        CFS_Mean='mean',      # Composite Fragility Score (Mean)
-        CFS_Median='median',  # More robust to single outliers
-        Max_Symptom_Change='max'
-    ).reset_index()
+    # 3. The paper uses the main seed. The other seeds tell how often each configuration comes back.
+    ranking = scores[scores['seed'] == MAIN_SEED].set_index(CONFIG).drop(columns='seed')
+    checks = scores[scores['seed'] != MAIN_SEED]
+    ranking['Check_Runs_In_Top_20'] = checks.groupby(CONFIG)['Top_20'].sum()
+    ranking = ranking.sort_values(['dataset', 'CFS_Score'], ascending=[True, False])
 
-    # -------------------------------------------------------------------------
-    # 3. Statistical Analysis: Identification of "Fairness-Fragile Features"
-    # -------------------------------------------------------------------------
-    fragile_results = []
-    datasets = experiment_fragility['dataset'].unique()
-    
-    for d_name in datasets:
-        d_data = experiment_fragility[experiment_fragility['dataset'] == d_name].copy()
-        
-        # Define as "Fragile" the top 20% of reactivity for that dataset
-        threshold = d_data['CFS_Mean'].quantile(0.80)
-        d_data['Is_Fragile'] = d_data['CFS_Mean'] > threshold
-        
-        for idx, row in d_data.iterrows():
-            fragile_results.append({
-                'Dataset': d_name,
-                'Feature': row['column'],
-                'Mutation': row['mutation_type'],
-                'CFS_Score': row['CFS_Mean'],
-                'Is_High_Risk': row['Is_Fragile']
-            })
+    # 4. Output and Saving
+    def features(mask):
+        return set(ranking[mask].index.droplevel('mutation_type'))
 
-    final_df = pd.DataFrame(fragile_results)
-    
-    # -------------------------------------------------------------------------
-    # 4. Output and Saving of RQ1-B Results
-    # -------------------------------------------------------------------------
-    top_fragile = final_df[final_df['Is_High_Risk']].sort_values(by='CFS_Score', ascending=False)
-    
-    print(f"\n>>> ANALYSIS COMPLETE")
-    print(f">>> Identified {len(top_fragile)} High-Risk Fragile Mutation Events.")
-    
-    print("\n[RQ Answer Data] Top 10 Most Fairness-Fragile Features Identified by FADE:")
-    print(top_fragile[['Dataset', 'Feature', 'Mutation', 'CFS_Score']].head(10).to_string(index=False))
+    fragile = ranking[ranking['Top_20']]
+    print(f"\n>>> {len(ranking)} configurations, {len(fragile)} fragile (top 20%)")
+    print(fragile[['CFS_Score', 'Check_Runs_In_Top_20']].round(4).to_string())
 
-    # Saving to RESULTS_DIR
+    print("\n[Thresholds]")
+    for percent in THRESHOLDS:
+        mask = ranking[f'Top_{percent}']
+        print(f"  top {percent}%: {mask.sum()} configurations, {len(features(mask))} features")
+
+    n_checks = len(seeds) - 1
+    print(f"\n[Stability] fragile configurations by number of check runs (out of {n_checks}) that confirm them:")
+    print("  ", fragile['Check_Runs_In_Top_20'].value_counts().sort_index(ascending=False).to_dict())
+
+    by_seed = scores.pivot_table(index=CONFIG, columns='seed', values='CFS_Score')
+    rho = by_seed.corr(method='spearman')[MAIN_SEED].drop(MAIN_SEED)
+    print(f"  Spearman correlation of the CFS with the main run: mean {rho.mean():.2f}, by seed {rho.round(2).to_dict()}")
+
+    print("\n[New vs first CFS]")
+    same_run = features(ranking['Top_20_Original_CFS'])
+    print(f"  first CFS on these runs: {len(same_run & features(ranking['Top_20']))} "
+          f"of its {len(same_run)} features stay fragile")
+    if ORIGINAL_ANALYSIS.exists():
+        original = pd.read_csv(ORIGINAL_ANALYSIS)
+        original = original[original['Is_High_Risk']]
+        original = set(zip(original['Dataset'], original['Feature']))
+        print(f"  first version of the paper: {len(original & features(ranking['Top_20']))} "
+              f"of its {len(original)} features stay fragile")
+
+    print("\n[Spearman correlation with the baseline]")
+    for score in ['CFS_Score', 'CFS_Original']:
+        for base in ['Baseline_IR', 'Baseline_DSP']:
+            r = spearmanr(ranking[score], ranking[base])
+            print(f"  {score} ~ {base}: rho={r.statistic:.2f}, p={r.pvalue:.3g}")
+    if ORIGINAL_RESULTS.exists():
+        first = pd.read_csv(ORIGINAL_RESULTS)
+        first_cfs = first['symptom_percent_change'].abs().groupby([first[c] for c in CONFIG]).mean()
+        own = first[first['column'] == first['sensitive_attr_analyzed']]
+        for symptom in ['Imbalance Ratio', 'Data Statistical Parity']:
+            base = own[own['symptom_name'] == symptom].set_index(CONFIG)['pre_symptom_value']
+            r = spearmanr(first_cfs, base.reindex(first_cfs.index))
+            print(f"  first version of the paper, CFS ~ {symptom}: rho={r.statistic:.2f}, p={r.pvalue:.3g}")
+
     analysis_output = RESULTS_DIR / 'fade_analysis.csv'
-    final_df.to_csv(analysis_output, index=False)
+    ranking.reset_index().to_csv(analysis_output, index=False)
     print(f"\n>>> Saved '{analysis_output}'")
+
+    # Symptom sensitivity, on the main seed
+    df = all_runs[all_runs['seed'] == MAIN_SEED]
 
     # -------------------------------------------------------------------------
     # 5. Symptom Sensitivity Analysis (RQ1 Part A)

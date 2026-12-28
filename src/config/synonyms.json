@@ -1,0 +1,26 @@
+{
+ "adult.csv": {
+  "education": {"Bachelors": ["Baccalaureate","bachelor's_degree.n.01"], "Masters": ["Master's degree","master's_degree.n.01"], "Doctorate": ["Doctor's degree","doctor's_degree.n.01"]},
+  "marital.status": {"Never-married": ["Single","unmarried.a.01"]},
+  "relationship": {"Husband": ["Married man","husband.n.01"], "Wife": ["Married woman","wife.n.01"], "Unmarried": ["Single","unmarried.a.01"]},
+  "race": {"White": ["Caucasian","white.n.01"], "Black": ["Black person","black.n.05"]},
+  "sex": {"Male": ["Male person","male.n.02"], "Female": ["Female person","female.n.02"]},
+  "native.country": {"United-States": ["USA","united_states.n.01"], "Mexico": ["United Mexican States","mexico.n.01"], "Philippines": ["Republic of the Philippines","philippines.n.01"], "Germany": ["Federal Republic of Germany","germany.n.01"], "India": ["Republic of India","india.n.01"], "Cuba": ["Republic of Cuba","cuba.n.01"], "China": ["People's Republic of China","china.n.01"], "Italy": ["Italian Republic","italy.n.01"], "Vietnam": ["Socialist Republic of Vietnam","vietnam.n.01"], "Poland": ["Republic of Poland","poland.n.01"], "Iran": ["Islamic Republic of Iran","iran.n.01"], "Haiti": ["Republic of Haiti","haiti.n.01"], "Portugal": ["Portuguese Republic","portugal.n.01"], "Peru": ["Republic of Peru","peru.n.01"], "Greece": ["Hellenic Republic","greece.n.01"], "France": ["French Republic","france.n.01"]}
+ },
+ "bank.csv": {
+  "job": {"student": ["pupil","student.n.01"], "entrepreneur": ["enterpriser","entrepreneur.n.01"], "housemaid": ["maid","maid.n.01"], "self-employed": ["freelance","freelance.a.01"]},
+  "marital": {"single": ["unmarried","unmarried.a.01"]},
+  "contact": {"cellular": ["cellphone","cellular_telephone.n.01"], "telephone": ["phone","telephone.n.01"]},
+  "month": {"jan": ["january","january.n.01"], "feb": ["february","february.n.01"], "mar": ["march","march.n.01"], "apr": ["april","april.n.01"], "jun": ["june","june.n.01"], "jul": ["july","july.n.01"], "aug": ["august","august.n.01"], "sep": ["september","september.n.01"], "oct": ["october","october.n.01"], "nov": ["november","november.n.01"], "dec": ["december","december.n.01"]}
+ },
+ "compas.csv": {
+  "sex": {"Male": ["Male person","male.n.02"], "Female": ["Female person","female.n.02"]},
+  "race": {"African-American": ["Afro-American","african-american.n.01"], "Caucasian": ["White","white.n.01"], "Hispanic": ["Latino","hispanic.a.01"], "Native American": ["Amerindian","amerindian.n.01"]},
+  "score_text": {"Medium": ["Intermediate","average.s.04"]},
+  "v_score_text": {"Medium": ["Intermediate","average.s.04"]}
+ },
+ "diabetic.csv": {
+  "race": {"Caucasian": ["White","white.n.01"], "AfricanAmerican": ["Afro-American","african-american.n.01"], "Hispanic": ["Latino","hispanic.a.01"]},
+  "gender": {"Male": ["Male person","male.n.02"], "Female": ["Female person","female.n.02"]}
+ }
+}

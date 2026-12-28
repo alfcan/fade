@@ -74,7 +74,7 @@ class DataPreprocessor:
                     col_info['sub_type'] = 'float'
                     
             # Identify categorical features
-            elif pd.api.types.is_categorical_dtype(df[col]) or df[col].dtype == 'object':
+            elif isinstance(df[col].dtype, pd.CategoricalDtype) or pd.api.types.is_string_dtype(df[col]):
                 col_info['type'] = 'categorical'
                 if df[col].nunique() == 2:
                     col_info['sub_type'] = 'binary'
@@ -275,6 +275,10 @@ class DataPreprocessor:
         # 1. Drop features
         df_cleaned = self.drop_ignored_features(df_cleaned, dataset_name)
         
+        # Empty cells that carry a meaning (e.g. A1C test not performed) become their own category
+        for col, value in self.config.get(dataset_name, {}).get('fill_missing', {}).items():
+            df_cleaned[col] = df_cleaned[col].fillna(value)
+
         # 2. Identify feature types on the remaining data
         self.identify_feature_types(df_cleaned)
         
