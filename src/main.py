@@ -1,4 +1,5 @@
 import argparse
+import json
 import os
 
 import pandas as pd
@@ -25,6 +26,15 @@ PAPER_DATASETS = {
 }
 MAIN_SEED = 42                 # the results in the paper come from this run
 CHECK_SEEDS = [1, 2, 3, 4, 5]  # repeated runs, only to check that the ranking is stable
+
+
+def load_synonyms(dataset):
+    """{feature: {category: synonym}} for a dataset, from src/config/synonyms.json."""
+    with open(os.path.join(CURRENT_DIR, 'config', 'synonyms.json')) as f:
+        entries = json.load(f).get(dataset, {})
+    # Each entry is [synonym, WordNet sense it comes from]
+    return {feature: {category: entry[0] for category, entry in categories.items()}
+            for feature, categories in entries.items()}
 
 
 def run_fade(file_path_input, target_attribute, positive_label, seed, export_datasets=True, verbose=True):
@@ -100,8 +110,11 @@ def run_fade(file_path_input, target_attribute, positive_label, seed, export_dat
                 elif operator == 'category_flip':
                     df_mutated = mutation_operator.category_flip(feature_to_mutate)
                 elif operator == 'replace_synonyms':
-                    # Assuming replace_synonyms works on a feature directly or infers text columns
-                    df_mutated = mutation_operator.replace_synonyms(feature_to_mutate, row_percentage=10, word_percentage=15)
+                    synonyms = load_synonyms(file_path_input).get(feature_to_mutate)
+                    if not synonyms:
+                        print(f"    Skipped: no category of '{feature_to_mutate}' has a valid synonym.")
+                        continue
+                    df_mutated = mutation_operator.replace_synonyms(feature_to_mutate, synonyms, row_percentage=10)
                 elif operator == 'add_noise':
                     df_mutated = mutation_operator.add_noise(feature_to_mutate, percentage=10)
                 else:

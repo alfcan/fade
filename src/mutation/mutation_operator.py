@@ -1,8 +1,6 @@
 import numpy as np
 import pandas as pd
 import random
-import nltk
-from nltk.corpus import wordnet
 import string
 import logging
 import zlib
@@ -10,8 +8,6 @@ import zlib
 # Configure logging for better error tracking
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
-
-nltk.download('wordnet', quiet=True)
 
 class MutationOperator:
     
@@ -250,51 +246,42 @@ class MutationOperator:
         
         return modified_df
     
-    def replace_synonyms(self, text_column, row_percentage=10, word_percentage=15):
+    def replace_synonyms(self, text_column, synonyms, row_percentage=10):
         """
-        Synonym Replacement (Textual)
-        Simulates natural linguistic variability by replacing a configurable fraction of words 
-        in textual features with their synonyms, using lexical resources such as WordNet.
-        
-        Configuration: In 10% of the instances, replace 15% of their words with synonyms 
-        to simulate linguistic variability.
+        Synonym Replacement (Categorical/Textual)
+        Simulates the same category being recorded under a different, equivalent label.
+
+        Configuration: In 10% of the instances, replace the category with its synonym. Each category
+        has one synonym, the same in every row. Categories without a valid synonym do not change.
 
         Parameters:
-        - text_column (str): The name of the column containing text data.
+        - text_column (str): The name of the column to modify.
+        - synonyms (dict): {category: synonym}, from src/config/synonyms.json.
         - row_percentage (int): The percentage of rows to modify (default: 10).
-        - word_percentage (int): The percentage of words to replace with synonyms within each selected row (default: 15).
 
         Returns:
-        - pd.DataFrame: A new DataFrame with the text data modified.
+        - pd.DataFrame: A new DataFrame with the replaced categories.
         """
-        # Create a copy of the DataFrame to avoid modifying the original data
         modified_df = self.dataframe.copy()
 
-        # Verify that the text column exists
         if text_column not in modified_df.columns:
             raise ValueError(f"The column {text_column} does not exist in the DataFrame.")
         if row_percentage < 0 or row_percentage > 100:
             raise ValueError("Row percentage must be between 0 and 100.")
-        if word_percentage < 0 or word_percentage > 100:
-            raise ValueError("Word percentage must be between 0 and 100.")
+        if not synonyms:
+            raise ValueError(f"No category of {text_column} has a valid synonym.")
 
-        # Determine the number of rows to modify based on the given row percentage
-        num_rows = len(modified_df)
-        num_rows_to_modify = int(num_rows * (row_percentage / 100))
-
-        # Sample the rows to modify
+        num_rows_to_modify = int(len(modified_df) * (row_percentage / 100))
         rows_to_modify = modified_df.sample(n=num_rows_to_modify).index
 
-        # Apply synonym replacement to the sampled rows
         for idx in rows_to_modify:
-            if isinstance(modified_df.at[idx, text_column], str):  # Make sure the value is a string, in the case of NaN values
-                modified_df.at[idx, text_column] = self._synonym_replacement(modified_df.at[idx, text_column], word_percentage)
+            original_value = modified_df.at[idx, text_column]
+            modified_df.at[idx, text_column] = synonyms.get(original_value, original_value)
 
-        # Show comparison of changes
         self._show_comparison(self.dataframe, modified_df, rows_to_modify, text_column, "Replace Synonyms")
 
         return modified_df
-    
+
     def add_noise(self, text_column, percentage=10):
         """
         Noise Injection (Textual)
@@ -358,40 +345,6 @@ class MutationOperator:
 
         return modified_df
     
-    def _synonym_replacement(self, text, word_percentage):
-        """
-        Replace a percentage of words in the text with their synonyms using WordNet.
-        
-        Parameters:
-        - text (str): The input text.
-        - word_percentage (int): The percentage of words to replace.
-        
-        Returns:
-        - str: The text with some words replaced by synonyms.
-        """
-        words = text.split()
-        num_words_to_replace = max(1, int(len(words) * (word_percentage / 100)))
-        
-        # Randomly select words to replace
-        words_to_replace_indices = random.sample(range(len(words)), min(num_words_to_replace, len(words)))
-        
-        for idx in words_to_replace_indices:
-            word = words[idx]
-            synonyms = []
-            
-            # Get synonyms from WordNet
-            for syn in wordnet.synsets(word):
-                for lemma in syn.lemmas():
-                    synonym = lemma.name().replace('_', ' ')
-                    if synonym != word and synonym not in synonyms:
-                        synonyms.append(synonym)
-            
-            # Replace the word with a random synonym if available
-            if synonyms:
-                words[idx] = random.choice(synonyms)
-        
-        return ' '.join(words)
-
     def _introduce_noise(self, text):
         """
         Introduce character-level noise into the text by performing random character operations.
